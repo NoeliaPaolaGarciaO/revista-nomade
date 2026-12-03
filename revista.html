@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nómade | Revista digital de turismo</title>
+  <meta name="description" content="Revista digital mensual de turismo: destinos, salidas, guía del viajero y más.">
+
+  <!-- App instalable -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1B2349">
+  <link rel="icon" href="img/nomade-icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/nomade-icono.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nómade">
+
+  <!-- Vista previa al compartir (WhatsApp, redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nómade · Revista digital de turismo">
+  <meta property="og:description" content="Destinos, salidas y guía del viajero. Leela desde tu celular.">
+  <meta property="og:image" content="img/destinos/card-estambul.jpg">
+
+  <!-- Orden: fuentes y tema (valores por defecto) → estilos que los usan -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/agencia.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN: logo de la agencia + indicador + acciones -->
+  <header class="nav">
+  <a href="#portada" class="nav-marca" aria-label="Ir a portada">
+      <img src="img/nomade-icono.svg" alt="Nómade" class="nav-marca-icono">
+      <span class="nav-marca-texto">nómade</span>
+    </a>
+    <div class="nav-acciones">
+      <span id="indicador" class="nav-ind" aria-live="polite">Tapa</span>
+      <button type="button" id="btn-compartir" class="nav-btn">Compartir</button>
+      <button type="button" id="btn-instalar" class="nav-btn" hidden>Instalar app</button>
+    </div>
+  </header>
+
+  <!-- LIBRO: escribí las páginas EN ORDEN (formato A4); el JS las agrupa de a dos para formar las hojas.
+       id + data-etiqueta = destino del indicador, del índice y de los enlaces (index.html#equipaje). Mantené la cantidad PAR. -->
+  <main id="flipbook" class="flipbook" aria-label="Revista digital">
+
+        <!-- PORTADA -->
+    <article class="pagina pagina--portada pagina--sin-folio" id="portada" data-etiqueta="Tapa">
+      <!-- Foto del destino del mes (js/agencia.js → revista.destinoDelMes). Sin foto, se ve la ilustración. -->
+          <img class="pagina-foto" src="img/destinos/card-estambul.jpg" alt="Estambul">
+
+      <svg class="portada-fondo" viewBox="0 0 500 707" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="cielo" gradientUnits="userSpaceOnUse" y2="470">
+            <stop offset="0"   style="stop-color: var(--color-oscuro)"/>
+            <stop offset=".38" style="stop-color: color-mix(in srgb, var(--color-primario) 55%, var(--color-oscuro))"/>
+            <stop offset=".66" style="stop-color: var(--color-primario)"/>
+            <stop offset=".86" style="stop-color: var(--color-acento)"/>
+            <stop offset="1"   style="stop-color: var(--color-secundario)"/>
+          </linearGradient>
+          <radialGradient id="luna"><stop offset="0" style="stop-color: var(--color-secundario)"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--color-acento) 55%, var(--color-secundario))"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" style="stop-color: var(--color-secundario); stop-opacity: .5"/><stop offset="1" style="stop-color: var(--color-secundario); stop-opacity: 0"/></radialGradient>
+        </defs>
+        <rect width="500" height="707" fill="url(#cielo)"/>
+        <path d="M46 214h.1M118 176h.1M205 226h.1M262 188h.1M352 214h.1M430 178h.1M470 236h.1M80 262h.1M160 250h.1M300 150h.1M400 262h.1M20 140h.1" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <circle cx="330" cy="395" r="170" fill="url(#halo)"/>
+        <circle cx="330" cy="395" r="92" fill="url(#luna)"/>
+        <path d="M40 412C120 332 250 288 408 262" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9"/>
+        <circle cx="40" cy="412" r="5" fill="#fff"/>
+        <g transform="translate(408 262) rotate(-9)"><path d="M36 0L-8-15 6 0Z" fill="#fff"/><path d="M36 0L-8 15 6 0Z" fill="#e4dcff"/></g>
+        <path d="M0 482C90 442 170 472 260 454 350 436 420 472 500 450V707H0Z" style="fill: color-mix(in srgb, var(--color-primario) 55%, var(--color-oscuro))"/>
+        <path d="M0 524C100 490 190 524 290 504 380 486 440 516 500 502V707H0Z" style="fill: color-mix(in srgb, var(--color-primario) 28%, var(--color-oscuro))"/>
+        <path d="M0 574C120 544 220 578 330 560 410 547 460 564 500 556V707H0Z" style="fill: var(--color-oscuro)"/>
+      </svg>
+
+      <!-- Cabecera centrada -->
+      <div class="portada-cabecera">
+        <span class="etiqueta" data-texto="revista.descriptor">Revista digital de turismo</span>
+        <span class="etiqueta etiqueta--acento" data-texto="revista.edicion">Enero 2027</span>
+      </div>
+
+      <!-- Título centrado con isotipo de Nómade -->
+      <h1 class="portada-marca">
+        <span data-texto="revista.nombre">nómade</span>
+        <img class="portada-marca-logo" src="img/nomade-icono.svg" alt="Logo Nómade">
+      </h1>
+
+      <!-- Titulares de tapa alineados -->
+      <ul class="portada-titulares">
+        <li><span class="etiqueta etiqueta--acento">Destino del mes</span><span data-texto="revista.destinoDelMes.nombre">Estambul</span></li>
+        <li><span class="etiqueta etiqueta--acento">Experiencias</span><span>Ideas para vivir cada destino</span></li>
+        <li><span class="etiqueta etiqueta--acento">Salidas</span><span>Operadores aliados</span></li>
+        <li><span class="etiqueta etiqueta--acento">Guía</span><span>Todo para viajar tranquilo</span></li>
+      </ul>
+
+      <!-- Pie de tapa simétrico: Izquierda (Presentada por + Tu logo) | Derecha (Agencia minorista) -->
+      <div class="portada-firma">
+        <div class="portada-firma-bloque">
+          <span class="insignia portada-insignia" data-logo aria-hidden="true">
+            <img src="img/logo.png" alt="">
+          </span>
+          <div>
+            <small>Presentada por</small>
+            <strong data-texto="agencia.nombre">Noelia García</strong>
+          </div>
+        </div>
+
+        <div class="portada-firma-bloque portada-firma-bloque--der" id="bloque-minorista">
+          <div>
+            <small>Agencia asociada</small>
+            <strong data-texto="revista.agenciaTapa">Horizonte Viajes</strong>
+          </div>
+          <span class="insignia portada-insignia" data-logo-minorista aria-hidden="true">
+          <img src="img/logo-horizonte.jpg" alt="Horizonte Viajes"></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- EDITORIAL -->
+    <article class="pagina pagina--primaria" id="editorial" data-etiqueta="Editorial">
+      <span class="etiqueta">Editorial</span>
+      <h2 class="titulo">Bienvenidos <em>a bordo</em></h2>
+      <p class="texto">Cada mes reunimos ideas para salir, datos útiles para viajar tranquilo y recomendaciones para que armes tu próximo viaje sin apuro.</p>
+      <p class="texto">En este número: tres destinos para descubrir, ideas para vivirlos, sabores de distintos rincones del mundo y una guía práctica para que tus documentos, tu dinero y tu equipaje no sean un problema.</p>
+      <p class="firma-editorial">Buen viaje, el equipo de <span data-texto="agencia.nombre">tu agencia</span></p>
+    </article>
+
+    <!-- ÍNDICE (los números de página se completan solos) -->
+    <article class="pagina pagina--papel pagina--arriba">
+      <span class="etiqueta">En este número</span>
+      <h2 class="titulo">Todo lo que <em>viene</em></h2>
+      <ul class="indice">
+        <li><a href="#editorial"><b data-folio-de="editorial"></b><span>Editorial</span></a></li>
+        <li><a href="#inspiracion"><b data-folio-de="inspiracion"></b><span>Inspiración</span></a></li>
+        <li><a href="#destinos"><b data-folio-de="destinos"></b><span>Destinos</span></a></li>
+        <li><a href="#experiencias"><b data-folio-de="experiencias"></b><span>Experiencias</span></a></li>
+        <li><a href="#gastronomia"><b data-folio-de="gastronomia"></b><span>Sabores del mundo</span></a></li>
+        <li><a href="#guia"><b data-folio-de="guia"></b><span>Guía del viajero</span></a></li>
+        <li><a href="#equipaje"><b data-folio-de="equipaje"></b><span>Equipaje</span></a></li>
+        <li><a href="#checklist"><b data-folio-de="checklist"></b><span>Antes de salir</span></a></li>
+        <li><a href="#frases"><b data-folio-de="frases"></b><span>Frases útiles</span></a></li>
+        <li><a href="#operadores"><b data-folio-de="operadores"></b><span>Operadores aliados</span></a></li>
+        <li><a href="#ofertas-operadores"><b data-folio-de="ofertas-operadores"></b><span>Oferta operadores</span></a></li>
+        <li data-requiere="salidas"><a href="#salidas"><b data-folio-de="salidas"></b><span>Próximas salidas</span></a></li>
+        <li><a href="#contratapa"><b data-folio-de="contratapa"></b><span>Contacto</span></a></li>
+      </ul>
+    </article>
+
+    <!-- INSPIRACIÓN -->
+    <article class="pagina pagina--papel-alt pagina--centrada" id="inspiracion" data-etiqueta="Inspiración">
+      <span class="etiqueta">Inspiración</span>
+      <h2 class="titulo">Ideas para tu <em>próximo viaje</em></h2>
+      <p class="texto">Playas paradisíacas, montañas imponentes y ciudades llenas de historia. A veces el mejor plan empieza con una foto que no podés dejar de mirar.</p>
+    </article>
+    <article class="pagina pagina--foto">
+      <img class="pagina-foto" src="img/hero-patagonia.avif" alt="Paisaje de la Patagonia">
+      <h2 class="titulo">Explorá el <em>mundo</em></h2>
+      <p class="texto">Descubrí experiencias únicas que te esperan en cada destino.</p>
+    </article>
+
+    <!-- DESTINOS: introducción + tarjetas (textos de destinos.html) -->
+    <article class="pagina pagina--primaria" id="destinos" data-etiqueta="Destinos">
+      <span class="etiqueta">Inspiración</span>
+      <h2 class="titulo">Destinos para <em>descubrir</em></h2>
+      <p class="texto">Lugares que pueden convertirse en tu próximo viaje.</p>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <ul class="tarjetas">
+        <li class="tarjeta">
+          <div class="tarjeta-foto"><img class="tarjeta-img" src="img/destinos/card-estambul.jpg" alt="Estambul"></div>
+          <div class="tarjeta-cuerpo">
+            <span class="tarjeta-pais">Turquía</span>
+            <h3>Estambul</h3>
+            <p>Una ciudad fascinante entre Europa y Asia.</p>
+            <div class="tarjeta-pie"><a class="enlace" href="#estambul">Leer artículo →</a></div>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <div class="tarjeta-foto"><img class="tarjeta-img" src="img/destinos/card-italia.jpg" alt="Italia"></div>
+          <div class="tarjeta-cuerpo">
+            <span class="tarjeta-pais">Europa</span>
+            <h3>Italia</h3>
+            <p>Arte, historia, ciudades y gastronomía.</p>
+            <div class="tarjeta-pie"><a class="enlace" href="#italia">Leer artículo →</a></div>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <div class="tarjeta-foto"><img class="tarjeta-img" src="img/destinos/card-rio.jpg" alt="Río de Janeiro"></div>
+          <div class="tarjeta-cuerpo">
+            <span class="tarjeta-pais">Brasil</span>
+            <h3>Río de Janeiro</h3>
+            <p>Playas, naturaleza y paisajes increíbles.</p>
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- ARTÍCULO: ESTAMBUL -->
+    <article class="pagina pagina--foto" id="estambul" data-etiqueta="Destinos · Estambul">
+      <img class="pagina-foto" src="img/destinos/card-estambul.jpg" alt="Vista de Estambul con sus mezquitas y el Bósforo">
+      <span class="etiqueta">Turquía</span>
+      <h2 class="titulo"><em>Estambul</em></h2>
+      <p class="texto">Una ciudad fascinante entre Europa y Asia.</p>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <span class="etiqueta">Estambul en cuatro claves</span>
+      <h2 class="titulo">Antes de <em>ir</em></h2>
+      <ul class="datos">
+        <li><span class="dato-titulo">Cuándo ir</span><p>Primavera y otoño suelen ser las épocas más agradables, con temperaturas templadas y menos calor que en verano.</p></li>
+        <li><span class="dato-titulo">Qué no perderte</span><p>Santa Sofía, la Mezquita Azul, el Gran Bazar y un paseo en barco por el Bósforo.</p></li>
+        <li><span class="dato-titulo">Para probar</span><p>Un desayuno turco, el baklava y el té servido en vasito de vidrio.</p></li>
+        <li><span class="dato-titulo">Un tip</span><p>Cruzar en ferry entre la parte europea y la asiática es práctico y tiene vistas inmejorables.</p></li>
+      </ul>
+    </article>
+
+    <!-- ARTÍCULO: ITALIA -->
+    <article class="pagina pagina--foto" id="italia" data-etiqueta="Destinos · Italia">
+      <img class="pagina-foto" src="img/destinos/card-italia.jpg" alt="Calle de un pueblo italiano">
+      <span class="etiqueta">Europa</span>
+      <h2 class="titulo"><em>Italia</em></h2>
+      <p class="texto">Arte, historia, ciudades y gastronomía.</p>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <span class="etiqueta">Italia en cuatro claves</span>
+      <h2 class="titulo">Antes de <em>ir</em></h2>
+      <ul class="datos">
+        <li><span class="dato-titulo">Cuándo ir</span><p>Primavera y otoño combinan buen clima con menos multitudes; el verano es caluroso y muy concurrido en las ciudades más visitadas.</p></li>
+        <li><span class="dato-titulo">Clásicos para un primer viaje</span><p>Roma, Florencia y Venecia forman el trío imperdible para conocer el país.</p></li>
+        <li><span class="dato-titulo">Para probar</span><p>Pasta fresca, pizza y gelato. En cada región cambia la especialidad.</p></li>
+        <li><span class="dato-titulo">Un tip</span><p>Reservá con anticipación las entradas a los museos y monumentos más visitados.</p></li>
+      </ul>
+    </article>
+
+    <!-- EXPERIENCIAS: ideas para sumar a cada viaje -->
+    <article class="pagina pagina--oscura" id="experiencias" data-etiqueta="Experiencias">
+      <span class="etiqueta">Experiencias</span>
+      <h2 class="titulo">Viví el <em>destino</em></h2>
+      <p class="texto">Ideas para sumar a tu viaje. Consultá con tu agente qué opciones hay disponibles en cada destino.</p>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <ul class="tarjetas">
+        <li class="tarjeta">
+          <div class="tarjeta-foto"><img class="tarjeta-img" src="img/experiencias/bosforo.jpg" alt="Paseo en barco por el Bósforo"></div>
+          <div class="tarjeta-cuerpo">
+            <span class="tarjeta-pais">Estambul</span>
+            <h3>Paseo en barco por el Bósforo</h3>
+            <p>Mirá la ciudad desde el agua, con Europa de un lado y Asia del otro.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <div class="tarjeta-foto"><img class="tarjeta-img" src="img/experiencias/cocina-italiana.jpg" alt="Clase de cocina italiana"></div>
+          <div class="tarjeta-cuerpo">
+            <span class="tarjeta-pais">Italia</span>
+            <h3>Clase de cocina italiana</h3>
+            <p>Aprendé a preparar pasta fresca como en una cocina de casa.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <div class="tarjeta-foto"><img class="tarjeta-img" src="img/experiencias/pan-de-azucar.jpg" alt="Atardecer en el Pan de Azúcar"></div>
+          <div class="tarjeta-cuerpo">
+            <span class="tarjeta-pais">Río de Janeiro</span>
+            <h3>Atardecer en el Pan de Azúcar</h3>
+            <p>Subí en teleférico y mirá la bahía con la luz del final del día.</p>
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- GASTRONOMÍA (fotos de img/gastro-*) -->
+    <article class="pagina pagina--degradado" id="gastronomia" data-etiqueta="Gastronomía">
+      <span class="etiqueta">Gastronomía</span>
+      <h2 class="titulo">Sabores <em>del mundo</em></h2>
+      <p class="texto">Viajar también es sentarse a la mesa. Tres platos que cuentan algo de los lugares donde nacieron.</p>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <ul class="platos">
+        <li class="plato">
+          <img class="plato-img" src="img/gastro-ramen.jpg" alt="Un tazón de ramen">
+          <div class="plato-texto">
+            <span class="plato-pais">Japón</span>
+            <h3>Ramen</h3>
+            <p>Sopa de fideos en un caldo intenso, uno de los platos más queridos de la cocina japonesa.</p>
+          </div>
+        </li>
+        <li class="plato">
+          <img class="plato-img" src="img/gastro-tagine.webp" alt="Un tagine marroquí">
+          <div class="plato-texto">
+            <span class="plato-pais">Marruecos</span>
+            <h3>Tagine</h3>
+            <p>Guiso que se cocina lento en una olla de barro cónica, la que le da su nombre.</p>
+          </div>
+        </li>
+        <li class="plato">
+          <img class="plato-img" src="img/gastro-pasta.jpg" alt="Un plato de pasta">
+          <div class="plato-texto">
+            <span class="plato-pais">Italia</span>
+            <h3>Pasta</h3>
+            <p>Protagonista de la mesa italiana, con recetas que cambian en cada región.</p>
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- GUÍA DEL VIAJERO -->
+    <article class="pagina pagina--papel pagina--arriba" id="guia" data-etiqueta="Guía del viajero">
+      <span class="etiqueta">Guía del viajero</span>
+      <h2 class="titulo">Tus <em>documentos</em></h2>
+      <ul class="datos">
+        <li><span class="dato-titulo">Pasaporte</span><p>Revisá la vigencia: muchos países exigen que tenga al menos seis meses de validez al momento de ingresar.</p></li>
+        <li><span class="dato-titulo">Visas y autorizaciones</span><p>Los requisitos cambian según el destino y la nacionalidad. Confirmalos con fuentes oficiales o con tu agente antes de comprar.</p></li>
+        <li><span class="dato-titulo">Menores de edad</span><p>Los menores que viajan solos o con un solo adulto pueden necesitar autorización de viaje. Consultalo con tiempo.</p></li>
+        <li><span class="dato-titulo">Copias</span><p>Guardá copias digitales de pasaporte, pasajes y seguro en tu celular y en la nube.</p></li>
+      </ul>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <span class="etiqueta">Guía del viajero</span>
+      <h2 class="titulo">Dinero y <em>tarjetas</em></h2>
+      <ul class="datos">
+        <li><span class="dato-titulo">Efectivo y tarjetas</span><p>Llevá una combinación de ambos. Consultá a tu banco qué costos tienen las compras en el exterior.</p></li>
+        <li><span class="dato-titulo">Avisá a tu banco</span><p>Preguntá si necesitás informar tu viaje y activá las compras internacionales antes de salir.</p></li>
+        <li><span class="dato-titulo">Cambio de moneda</span><p>Compará antes de cambiar y evitá hacerlo en el aeropuerto, donde suele convenir menos.</p></li>
+        <li><span class="dato-titulo">Propinas</span><p>Las costumbres cambian en cada país. Averiguá cuál es la habitual en tu destino.</p></li>
+      </ul>
+    </article>
+    <article class="pagina pagina--papel-alt pagina--arriba" id="salud" data-etiqueta="Guía del viajero">
+      <span class="etiqueta">Guía del viajero</span>
+      <h2 class="titulo">Salud y <em>seguro</em></h2>
+      <ul class="datos">
+        <li><span class="dato-titulo">Asistencia al viajero</span><p>Contratá un seguro médico antes de salir. Algunos destinos lo exigen para ingresar.</p></li>
+        <li><span class="dato-titulo">Vacunas</span><p>Consultá con tu médico, con tiempo, qué recomendaciones sanitarias aplican a tu destino.</p></li>
+        <li><span class="dato-titulo">Medicamentos</span><p>Llevalos en el equipaje de mano, con receta, y revisá las normas de cada país.</p></li>
+        <li><span class="dato-titulo">Cobertura</span><p>Leé qué cubre tu póliza: asistencia médica, equipaje y cancelaciones.</p></li>
+      </ul>
+    </article>
+    <article class="pagina pagina--papel-alt pagina--arriba">
+      <span class="etiqueta">Guía del viajero</span>
+      <h2 class="titulo">En el <em>aeropuerto</em></h2>
+      <ul class="datos">
+        <li><span class="dato-titulo">Llegada</span><p>En vuelos internacionales se recomienda llegar con unas tres horas de anticipación.</p></li>
+        <li><span class="dato-titulo">Check-in online</span><p>Hacelo desde el celular cuando la aerolínea lo habilite: ahorra tiempo en el mostrador.</p></li>
+        <li><span class="dato-titulo">Líquidos</span><p>En el equipaje de mano suelen tener un límite de 100 ml por envase, dentro de una bolsa transparente.</p></li>
+        <li><span class="dato-titulo">Conexiones</span><p>Dejá tiempo suficiente entre vuelos, sobre todo si hay migraciones o cambio de terminal.</p></li>
+      </ul>
+    </article>
+
+    <!-- EQUIPAJE (textos de equipaje.html) -->
+    <article class="pagina pagina--papel pagina--arriba" id="equipaje" data-etiqueta="Equipaje">
+      <span class="etiqueta">Guía del viajero</span>
+      <h2 class="titulo">Equipaje en <em>vuelos</em></h2>
+      <p class="texto">Algunos consejos para preparar tu equipaje antes de viajar.</p>
+      <ul class="datos">
+        <li><span class="dato-titulo">Equipaje de mano</span><p>Revisá las medidas y el peso permitido por la aerolínea antes del viaje.</p></li>
+        <li><span class="dato-titulo">Equipaje despachado</span><p>Verificá la franquicia incluida en tu tarifa y el peso permitido.</p></li>
+        <li><span class="dato-titulo">Objetos restringidos</span><p>Algunos elementos no pueden transportarse en cabina o equipaje despachado.</p></li>
+        <li><span class="dato-titulo">Documentación</span><p>Antes de viajar revisá pasaporte, documentación y requisitos del destino.</p></li>
+      </ul>
+    </article>
+    <article class="pagina pagina--papel pagina--arriba">
+      <span class="etiqueta">Equipaje</span>
+      <h2 class="titulo">Lo <em>esencial</em></h2>
+      <div class="aviso">
+        <strong>Importante</strong>
+        <p>Las condiciones de equipaje pueden variar según la aerolínea, tarifa y destino. Consultá siempre las condiciones correspondientes a tu vuelo.</p>
+      </div>
+      <ul class="datos">
+        <li><span class="dato-titulo">Lo esencial arriba</span><p>Documentos, cargador, medicamentos y una muda de ropa por cualquier demora.</p></li>
+        <li><span class="dato-titulo">Objetos de valor</span><p>Electrónicos y joyas viajan siempre con vos, nunca en la valija despachada.</p></li>
+        <li><span class="dato-titulo">Pesá tu valija</span><p>Hacelo en casa: el exceso de peso se cobra en el aeropuerto.</p></li>
+      </ul>
+    </article>
+
+    <!-- CHECKLIST Y FRASES -->
+    <article class="pagina pagina--papel pagina--arriba" id="checklist" data-etiqueta="Antes de salir">
+      <span class="etiqueta">Antes de salir</span>
+      <h2 class="titulo">Tu <em>checklist</em></h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox" id="chk-pasaporte"><span>Pasaporte vigente</span></label></li>
+        <li><label><input type="checkbox" id="chk-pasajes"><span>Pasajes y vouchers</span></label></li>
+        <li><label><input type="checkbox" id="chk-seguro"><span>Seguro de viaje</span></label></li>
+        <li><label><input type="checkbox" id="chk-dinero"><span>Tarjetas y efectivo</span></label></li>
+        <li><label><input type="checkbox" id="chk-banco"><span>Aviso al banco</span></label></li>
+        <li><label><input type="checkbox" id="chk-cargadores"><span>Cargadores y adaptador</span></label></li>
+        <li><label><input type="checkbox" id="chk-medicamentos"><span>Medicamentos y recetas</span></label></li>
+        <li><label><input type="checkbox" id="chk-copias"><span>Copias digitales de documentos</span></label></li>
+        <li><label><input type="checkbox" id="chk-checkin"><span>Check-in online</span></label></li>
+      </ul>
+      <p id="checklist-progreso" class="checklist-progreso"></p>
+    </article>
+    <article class="pagina pagina--papel-alt pagina--arriba" id="frases" data-etiqueta="Frases útiles">
+      <span class="etiqueta">Para comunicarte</span>
+      <h2 class="titulo">Frases <em>útiles</em></h2>
+      <table class="frases">
+        <thead>
+          <tr><th scope="col">Español</th><th scope="col">Inglés</th><th scope="col">Italiano</th><th scope="col">Turco</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hola</td><td>Hello</td><td>Ciao</td><td>Merhaba</td></tr>
+          <tr><td>Gracias</td><td>Thank you</td><td>Grazie</td><td>Teşekkürler</td></tr>
+          <tr><td>¿Cuánto cuesta?</td><td>How much is it?</td><td>Quanto costa?</td><td>Ne kadar?</td></tr>
+          <tr><td>La cuenta, por favor</td><td>The bill, please</td><td>Il conto, per favore</td><td>Hesap, lütfen</td></tr>
+          <tr><td>¿Dónde está el baño?</td><td>Where is the restroom?</td><td>Dov'è il bagno?</td><td>Tuvalet nerede?</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- OPERADORES ALIADOS: isologotipos de mayoristas (js/agencia.js -> operadores) -->
+    <article class="pagina pagina--papel pagina--arriba" id="operadores" data-etiqueta="Aliados">
+      <span class="etiqueta">Red Mayorista</span>
+      <h2 class="titulo">Operadores <em>aliados</em></h2>
+      <p class="texto">Trabajamos junto a los principales mayoristas y prestadores turísticos para garantizar respaldo operativo y tarifas competitivas.</p>
+      <ul class="operadores-grilla" id="operadores-lista"></ul>
+    </article>
+
+    <!-- OFERTA OPERADORES: programas destacados de mayoristas (js/agencia.js -> ofertasOperadores) -->
+    <article class="pagina pagina--papel-alt pagina--arriba" id="ofertas-operadores" data-etiqueta="Propuestas">
+      <span class="etiqueta">Destacados Mayoristas</span>
+      <h2 class="titulo">Oferta <em>operadores</em></h2>
+      <p class="texto">Programas y salidas grupales seleccionadas con consulta directa al WhatsApp de tu agencia.</p>
+      <ul class="tarjetas" id="ofertas-operadores-lista"></ul>
+    </article>
+
+    <!-- PRÓXIMAS SALIDAS: las propone cada agencia (js/agencia.js -> salidas); si no hay salidas cargadas, se quita sola. -->
+    <article class="pagina pagina--degradado" id="salidas" data-etiqueta="Salidas" data-requiere="salidas">
+      <span class="etiqueta">Agenda de viajes</span>
+      <h2 class="titulo">Próximas <em>salidas</em></h2>
+      <p class="texto">Encontrá nuestras próximas propuestas y empezá a planificar tu viaje.</p>
+      <ul class="tarjetas" id="salidas-lista"></ul>
+    </article>
+
+    <!-- CIERRE EDITORIAL: acompaña a Próximas salidas cuando hay salidas cargadas para que la Contratapa cierre en página par -->
+    <article class="pagina pagina--papel-alt pagina--centrada" id="cierre" data-etiqueta="Cierre" data-requiere="salidas">
+      <span class="etiqueta">Hasta la próxima edición</span>
+      <h2 class="titulo">Tu próximo viaje <em>empieza acá</em></h2>
+      <p class="texto">Guardá esta edición o compartila con tus pasajeros. Cada mes actualizamos destinos, tarifas y salidas confirmadas junto a nuestra red de operadores aliados.</p>
+    </article>
+
+    <!-- CONTRATAPA -->
+    <article class="pagina pagina--contratapa pagina--centrada pagina--oscura pagina--sin-folio"
+             id="contratapa" data-etiqueta="Contacto">
+
+      <div class="contratapa-bloque" id="contratapa-minorista">
+        <span class="insignia contratapa-insignia" data-logo-minorista aria-hidden="true">
+          <img src="img/logo-horizonte.jpg" alt="Horizonte Viajes">
+        </span>
+        <span class="etiqueta etiqueta--acento" data-texto="minorista.rotulo">Tu agencia de viajes</span>
+        <h2 class="titulo" data-texto="minorista.nombre">Horizonte Viajes</h2>
+        <p class="texto" data-texto="minorista.lema"></p>
+        <ul id="contacto-minorista" class="contacto" hidden></ul>
+      </div>
+
+      <div class="contratapa-editorial">
+        <span class="insignia contratapa-insignia--chica" data-logo aria-hidden="true">
+          <img src="img/logo.png" alt="Noelia García">
+        </span>
+        <div class="contratapa-editorial-info">
+          <span class="contacto-etiqueta" data-texto="agencia.rotulo">Edición y comercialización</span>
+          <strong data-texto="agencia.nombre">Noelia García</strong>
+          <ul id="contacto" class="contacto-linea" hidden></ul>
+          <nav id="redes" class="redes" aria-label="Redes sociales" hidden></nav>
+        </div>
+      </div>
+
+      <p class="credito">
+        © 2027 <span data-texto="agencia.nombre">Noelia García</span> ·
+        <span data-texto="revista.nombre">Nómade</span>, <span data-texto="revista.edicion">Enero 2027</span>
+      </p>
+    </article>
+
+    <!-- ESQUINAS: hacé clic para pasar de página -->
+    <button type="button" id="btn-prev" class="esquina esquina--ant" aria-label="Página anterior"></button>
+    <button type="button" id="btn-next" class="esquina esquina--sig" aria-label="Página siguiente"></button>
+
+  </main>
+
+  <!-- AYUDA -->
+  <div class="pie">
+    <span id="ayuda-teclado" class="ayuda-teclado"></span>
+  </div>
+
+</body>
+</html>

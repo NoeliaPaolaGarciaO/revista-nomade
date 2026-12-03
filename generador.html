@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nómade · Generador de Links Demo</title>
+  <link rel="icon" type="image/svg+xml" href="img/nomade-icono.svg">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primario: #1B2349;
+      --acento: #6366F1;
+      --secundario: #9AE6D4;
+      --fondo: #111733;
+      --papel: #FFFFFF;
+      --tinta: #1B2140;
+      --suave: #4A5170;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--tinta);
+      background:
+        radial-gradient(60% 45% at 15% 10%, rgb(27 35 73 / 0.8), transparent 70%),
+        radial-gradient(55% 40% at 88% 90%, rgb(99 102 241 / 0.35), transparent 70%),
+        var(--fondo);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      padding: 2rem;
+      border-radius: 22px;
+      background: var(--papel);
+      box-shadow: 0 24px 48px rgb(0 0 0 / 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cabecera {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 1rem;
+    }
+
+    .marca {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--primario);
+    }
+
+    .marca span {
+      color: var(--acento);
+    }
+
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: #EEF2FF;
+      color: var(--acento);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--suave);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--tinta);
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--acento);
+    }
+
+    .fila-colores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .color-box {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.75rem;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 12px;
+    }
+
+    input[type="color"] {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .color-hex {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--suave);
+      text-transform: uppercase;
+    }
+
+    .resultado {
+      padding: 1rem;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .resultado small {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--suave);
+    }
+
+    .url-salida {
+      font-size: 0.84rem;
+      color: var(--primario);
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    .acciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1rem;
+      border: 0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn--primario {
+      background: var(--primario);
+      color: #fff;
+    }
+
+    .btn--acento {
+      background: var(--acento);
+      color: #fff;
+    }
+
+    .btn--wa {
+      grid-column: 1 / -1;
+      background: #16A34A;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="cabecera">
+      <div class="marca">nómade<span>.</span></div>
+      <span class="badge">Uso interno · Demos</span>
+    </div>
+
+    <div class="campo">
+      <label for="tipo-link">Tipo de enlace a generar</label>
+      <select id="tipo-link">
+        <option value="revista">Revista Demo interactiva (revista.html)</option>
+        <option value="landing">Página de presentación comercial (index.html)</option>
+        <option value="operadores">Vidriera para Operadores Mayoristas (#operadores)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="nombre-agencia">Nombre de la agencia prospecto</label>
+      <input type="text" id="nombre-agencia" placeholder="Ej: Sol y Mar Turismo" value="Sol y Mar Turismo">
+    </div>
+
+    <div class="fila-colores">
+      <div class="campo">
+        <label for="color-primario">Color principal</label>
+        <div class="color-box">
+          <input type="color" id="color-primario" value="#0E9F6E">
+          <span class="color-hex" id="hex-primario">#0E9F6E</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="color-acento">Color secundario / acento</label>
+        <div class="color-box">
+          <input type="color" id="color-acento" value="#10B981">
+          <span class="color-hex" id="hex-acento">#10B981</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="wa-prospecto">WhatsApp de la agencia (opcional, para abrir chat directo)</label>
+      <input type="tel" id="wa-prospecto" placeholder="Ej: 5492914000000">
+    </div>
+
+    <div class="resultado">
+      <small>Link personalizado listo para enviar</small>
+      <div class="url-salida" id="url-generada"></div>
+    </div>
+
+    <div class="acciones">
+      <button type="button" class="btn btn--primario" id="btn-copiar">Copiar link</button>
+      <a class="btn btn--acento" id="btn-probar" href="#" target="_blank" rel="noopener noreferrer">Abrir vista previa</a>
+      <a class="btn btn--wa" id="btn-enviar-wa" href="#" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp con mensaje listo</a>
+    </div>
+  </main>
+
+  <script>
+    const els = {
+      tipo: document.getElementById('tipo-link'),
+      agencia: document.getElementById('nombre-agencia'),
+      primario: document.getElementById('color-primario'),
+      acento: document.getElementById('color-acento'),
+      hexPrim: document.getElementById('hex-primario'),
+      hexAc: document.getElementById('hex-acento'),
+      wa: document.getElementById('wa-prospecto'),
+      salida: document.getElementById('url-generada'),
+      copiar: document.getElementById('btn-copiar'),
+      probar: document.getElementById('btn-probar'),
+      enviarWa: document.getElementById('btn-enviar-wa')
+    };
+
+    const baseDir = location.href.substring(0, location.href.lastIndexOf('/') + 1);
+
+    function actualizar() {
+      const nombre = els.agencia.value.trim();
+      const prim = els.primario.value;
+      const ac = els.acento.value;
+
+      els.hexPrim.textContent = prim;
+      els.hexAc.textContent = ac;
+
+      const params = new URLSearchParams();
+      params.set('demo', '1');
+      if (nombre) params.set('agencia', nombre);
+      if (prim !== '#1b2349') params.set('color', prim);
+      if (ac !== '#6366f1') params.set('acento', ac);
+
+      let archivo = 'revista.html';
+      let hash = '';
+      if (els.tipo.value === 'landing') archivo = 'index.html';
+      if (els.tipo.value === 'operadores') hash = '#operadores';
+
+      const urlFinal = `${baseDir}${archivo}?${params.toString()}${hash}`;
+      els.salida.textContent = urlFinal;
+      els.probar.href = urlFinal;
+
+      const saludo = nombre
+        ? `Hola! Preparé esta muestra personalizada de la revista digital Nómade con la marca de *${nombre}* para que veas cómo quedaría para tus pasajeros:\n\n${urlFinal}`
+        : `Hola! Te comparto una muestra interactiva de la revista digital de turismo Nómade:\n\n${urlFinal}`;
+
+      const numWa = els.wa.value.replace(/\D/g, '');
+      const baseWa = numWa ? `https://wa.me{numWa}` : 'https://wa.me';
+      els.enviarWa.href = `${baseWa}?text=${encodeURIComponent(saludo)}`;
+    }
+
+    ['input', 'change'].forEach((ev) => {
+      els.tipo.addEventListener(ev, actualizar);
+      els.agencia.addEventListener(ev, actualizar);
+      els.primario.addEventListener(ev, actualizar);
+      els.acento.addEventListener(ev, actualizar);
+      els.wa.addEventListener(ev, actualizar);
+    });
+
+    els.copiar.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(els.salida.textContent);
+        const orig = els.copiar.textContent;
+        els.copiar.textContent = '¡Link copiado!';
+        setTimeout(() => { els.copiar.textContent = orig; }, 2000);
+      } catch {}
+    });
+
+    actualizar();
+  </script>
+</body>
+</html>
