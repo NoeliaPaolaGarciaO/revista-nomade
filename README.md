@@ -46,11 +46,11 @@ revista-nomade/
 * **Página de presentación comercial (Landing):**  
   https://github.io
 * **Revista Demo interactiva (Prospección):**  
-  https://github.iorevista.html?demo=1
+  https://github.io/revista.html?demo=1
 * **Revista terminada · Cliente Horizonte Viajes:**  
-  https://github.iorevista.html?c=horizonte
+  https://github.io/revista.html?c=horizonte
 * **Generador interno de muestras personalizadas:**  
-  https://github.iogenerador.html
+  https://github.io/generador.html
 
 
 
