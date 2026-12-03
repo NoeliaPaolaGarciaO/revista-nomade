@@ -40,8 +40,21 @@ revista-nomade/
 **Noelia García** · Travel Tech & Desarrollo Web  
 [Instagram](https://instagram.com/soynoelia.garcia) · [Substack](https://substack.com) · [LinkedIn](https://linkedin.com)
 
----
 
+## Enlaces en vivo (Producción)
+
+* **Página de presentación comercial (Landing):**  
+  https://github.io
+* **Revista Demo interactiva (Prospección):**  
+  https://github.iorevista.html?demo=1
+* **Revista terminada · Cliente Horizonte Viajes:**  
+  https://github.iorevista.html?c=horizonte
+* **Generador interno de muestras personalizadas:**  
+  https://github.iogenerador.html
+
+
+
+---
 ## Licencia y Copyright
 
 © 2026 **Noelia García** · *Nómade — Revista Digital de Turismo*. Todos los derechos reservados.
