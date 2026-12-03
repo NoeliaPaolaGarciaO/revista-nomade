@@ -2,7 +2,7 @@
 
 **Nómade** es una revista digital mensual de viajes en formato libro interactivo (flipbook 3D), pensada para agencias de viajes minoristas, operadores mayoristas y viajeros.
 
-🔗 **Demo en vivo:** [Ver revista online](https://github.io)
+🔗 **Demo en vivo:** [Ver revista online](https://github.io/revista.html?demo=1)
 
 ---
 
@@ -43,8 +43,8 @@ revista-nomade/
 
 ## Enlaces en vivo (Producción)
 
-* **Página de presentación comercial (Landing):**  
-  https://github.io
+* **Página de presentación comercial (Aterrizaje):**
+  https://noeliapaolagarciao.github.io/revista-nomade/
 * **Revista Demo interactiva (Prospección):**  
   https://github.io/revista.html?demo=1
 * **Revista terminada · Cliente Horizonte Viajes:**  
