@@ -46,11 +46,12 @@ revista-nomade/
 * **Página de presentación comercial (Aterrizaje):**
   https://noeliapaolagarciao.github.io/revista-nomade/
 * **Revista Demo interactiva (Prospección):**  
-  https://github.io/revista.html?demo=1
+  https://noeliapaolagarciao.github.io/revista-nomade/revista.html?demo=1
 * **Revista terminada · Cliente Horizonte Viajes:**  
-  https://github.io/revista.html?c=horizonte
+  https://noeliapaolagarciao.github.io/revista-nomade/revista.html?c=horizonte
 * **Generador interno de muestras personalizadas:**  
-  https://github.io/generador.html
+  https://noeliapaolagarciao.github.io/revista-nomade/generador.html
+
 
 
 
