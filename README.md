@@ -47,8 +47,6 @@ revista-nomade/
   https://noeliapaolagarciao.github.io/revista-nomade/
 * **Revista Demo interactiva (Prospección):**  
   https://noeliapaolagarciao.github.io/revista-nomade/revista.html?demo=1
-* **Revista terminada · Cliente Horizonte Viajes:**  
-  https://noeliapaolagarciao.github.io/revista-nomade/revista.html?c=horizonte
 * **Generador interno de muestras personalizadas:**  
   https://noeliapaolagarciao.github.io/revista-nomade/generador.html
 
