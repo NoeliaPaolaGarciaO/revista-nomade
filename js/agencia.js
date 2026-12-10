@@ -108,7 +108,7 @@ window.NOMADE_CONFIG = {
   venta: {
     titulo: '¿Querés esta revista con la marca de tu agencia?',
     texto: 'Personalizamos portada, contratapa y consultas directas a tu WhatsApp.',
-        planes: [
+    planes: [
       {
         nombre: 'Plan Mensual',
         texto: 'Edición renovada cada mes con tu marca, sin permanencia',
@@ -116,10 +116,11 @@ window.NOMADE_CONFIG = {
       },
       {
         nombre: 'Plan Anual',
-        texto: '12 ediciones personalizadas (2 meses bonificados) + prioridad',
-        precio: 'USD 250 / año'
+        texto: '12 ediciones personalizadas (equivale a USD 8,33/mes) + prioridad',
+        precio: 'USD 100 / año'
       }
     ]
+
   }
 };
 
