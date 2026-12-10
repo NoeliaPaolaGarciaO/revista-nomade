@@ -104,7 +104,7 @@ window.NOMADE_CONFIG = {
   // 8. Testimonios (vacío oculta la sección automáticamente)
   viajeros: [],
 
-  // 9. Contratapa · Planes de suscripción para agencias minoristas (se oculta en clientes activos)
+  // 9. Contratapa · Planes de suscripción (se oculta automáticamente en clientes activos)
   venta: {
     titulo: '¿Querés esta revista con la marca de tu agencia?',
     texto: 'Personalizamos portada, contratapa y consultas directas a tu WhatsApp.',
@@ -120,7 +120,6 @@ window.NOMADE_CONFIG = {
         precio: 'USD 100 / año'
       }
     ]
-
   }
 };
 
