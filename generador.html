@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Nómade · Generador de Links Demo</title>
+  <title>Nómade · Generador de Demos para Agencias</title>
   <link rel="icon" type="image/svg+xml" href="img/nomade-icono.svg">
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --primario: #1B2349;
@@ -95,8 +95,7 @@
     }
 
     input[type="text"],
-    input[type="tel"],
-    select {
+    input[type="tel"] {
       width: 100%;
       padding: 0.75rem 0.95rem;
       border: 1.5px solid #D1D5DB;
@@ -107,8 +106,7 @@
       transition: border-color 0.2s ease;
     }
 
-    input:focus,
-    select:focus {
+    input:focus {
       outline: none;
       border-color: var(--acento);
     }
@@ -211,32 +209,23 @@
       color: #fff;
     }
   </style>
-</head>
+  </head>
 <body>
 
   <main class="card">
     <div class="cabecera">
       <div class="marca">nómade<span>.</span></div>
-      <span class="badge">Uso interno · Demos</span>
+      <span class="badge">Demo Agencias Minoristas</span>
     </div>
 
     <div class="campo">
-      <label for="tipo-link">Tipo de enlace a generar</label>
-      <select id="tipo-link">
-        <option value="revista">Revista Demo interactiva (revista.html)</option>
-        <option value="landing">Página de presentación comercial (index.html)</option>
-        <option value="operadores">Vidriera para Operadores Mayoristas (#operadores)</option>
-      </select>
-    </div>
-
-    <div class="campo">
-      <label for="nombre-agencia">Nombre de la agencia prospecto</label>
+      <label for="nombre-agencia">Nombre de la agencia minorista</label>
       <input type="text" id="nombre-agencia" placeholder="Ej: Sol y Mar Turismo" value="Sol y Mar Turismo">
     </div>
 
     <div class="fila-colores">
       <div class="campo">
-        <label for="color-primario">Color principal</label>
+        <label for="color-primario">Color principal de la agencia</label>
         <div class="color-box">
           <input type="color" id="color-primario" value="#0E9F6E">
           <span class="color-hex" id="hex-primario">#0E9F6E</span>
@@ -258,7 +247,7 @@
     </div>
 
     <div class="resultado">
-      <small>Link personalizado listo para enviar</small>
+      <small>Link de revista demo personalizado</small>
       <div class="url-salida" id="url-generada"></div>
     </div>
 
@@ -271,7 +260,6 @@
 
   <script>
     const els = {
-      tipo: document.getElementById('tipo-link'),
       agencia: document.getElementById('nombre-agencia'),
       primario: document.getElementById('color-primario'),
       acento: document.getElementById('color-acento'),
@@ -288,8 +276,10 @@
 
     function actualizar() {
       const nombre = els.agencia.value.trim();
-      const prim = els.primario.value;
+      let prim = els.primario.value;
       const ac = els.acento.value;
+
+      if (prim.toLowerCase() === '#ffffff') prim = '#1F2937';
 
       els.hexPrim.textContent = prim;
       els.hexAc.textContent = ac;
@@ -300,12 +290,7 @@
       if (prim !== '#1b2349') params.set('color', prim);
       if (ac !== '#6366f1') params.set('acento', ac);
 
-      let archivo = 'revista.html';
-      let hash = '';
-      if (els.tipo.value === 'landing') archivo = 'index.html';
-      if (els.tipo.value === 'operadores') hash = '#operadores';
-
-      const urlFinal = `${baseDir}${archivo}?${params.toString()}${hash}`;
+      const urlFinal = `${baseDir}revista.html?${params.toString()}`;
       els.salida.textContent = urlFinal;
       els.probar.href = urlFinal;
 
@@ -319,7 +304,6 @@
     }
 
     ['input', 'change'].forEach((ev) => {
-      els.tipo.addEventListener(ev, actualizar);
       els.agencia.addEventListener(ev, actualizar);
       els.primario.addEventListener(ev, actualizar);
       els.acento.addEventListener(ev, actualizar);
