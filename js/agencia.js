@@ -1,8 +1,9 @@
 // =============================================
-// NÓMADE · js/agencia.js
+// NÓMADE · js/agencia.js — Configuración general, clientes y modo demo
 // =============================================
 
 window.NOMADE_CONFIG = {
+  // 1. Datos generales de la edición
   revista: {
     nombre: 'Nómade',
     descriptor: 'Revista digital de turismo',
@@ -15,18 +16,19 @@ window.NOMADE_CONFIG = {
     }
   },
 
+  // 2. Tu marca editorial y comercial (Noelia García)
   agencia: {
     rotulo: 'Edición y comercialización',
     nombre: 'Noelia García',
     logo: 'img/logo.png',
     logoFondo: 'oscuro',
-    lema: 'Travel Tech · Agente de viajes',
+    lema: 'Travel Tech · Desarrollo Web & Turismo',
     sobreNosotros: '',
     telefono: '',
     whatsapp: '+54 9 291 432-7563',
     email: 'noeliapaolagraciao@gmail.com',
-    web: 'https://nomadeturismo.com',
-    direccion: '',
+    web: 'https://github.io',
+    direccion: 'Bahía Blanca, Buenos Aires',
     horario: '',
     redes: [
       { nombre: 'Instagram', url: 'https://instagram.com' },
@@ -35,6 +37,7 @@ window.NOMADE_CONFIG = {
     ]
   },
 
+  // 3. Agencia minorista por defecto (se reemplaza con ?c=alias o ?demo=1)
   minorista: {
     rotulo: 'Tu agencia de viajes',
     nombre: 'Horizonte Viajes',
@@ -45,43 +48,42 @@ window.NOMADE_CONFIG = {
     direccion: 'Bahía Blanca, Buenos Aires'
   },
 
+  // 4. Paleta de colores base
   tema: {
-    '--color-primario': '#1b2349',
-    '--color-acento': '#6366f1',
-    '--color-secundario': '#9ae6d4'
+    '--color-primario': '#1B2349',
+    '--color-acento': '#6366F1',
+    '--color-secundario': '#9AE6D4'
   },
 
-  // Operadores aliados (isologotipos en img/operadores/)
-  operadores: [
-    { nombre: 'Coris', logo: 'img/operadores/images.jpeg', web: 'https://sistemacoris.com/' }
-  ],
+  // 5. Operadores aliados (vacío muestra el aviso comercial B2B; sumar logos en img/operadores/)
+  operadores: [],
 
-  // Ofertas destacadas de operadores mayoristas (cupos confirmados OLA 2027)
+  // 6. Ofertas destacadas de operadores mayoristas (Pág. 25)
   ofertasOperadores: [
     {
       foto: 'img/destinos/card-rio.jpg',
-      pais: 'Brasil ·  · 08 Noches',
+      pais: 'Brasil · OLA Mayorista · 08 Noches',
       titulo: 'Salvador de Bahía',
       texto: 'Aéreo confirmado desde Rosario + traslados + 8 noches con desayuno + asistencia al viajero.',
       fecha: '02 ENE 2027 · USD 619'
     },
     {
       foto: 'img/destinos/card-rio.jpg',
-      pais: 'Brasil ·  · 07 Noches',
+      pais: 'Brasil · OLA Mayorista · 07 Noches',
       titulo: 'Camboriú',
       texto: 'Aéreo confirmado desde Buenos Aires + traslados + 7 noches en hotel 3★ con desayuno + asistencia.',
       fecha: '05 ENE 2027 · USD 799'
     },
     {
       foto: 'img/destinos/card-rio.jpg',
-      pais: 'Caribe ·  · All Inclusive',
+      pais: 'Caribe · OLA Mayorista · All Inclusive',
       titulo: 'Cancún · Grand Oasis Palm 5★',
       texto: 'Aéreo confirmado desde Buenos Aires + traslados + 8 noches All Inclusive + asistencia al viajero.',
       fecha: '06 MAR 2027 · USD 1.202'
     }
   ],
 
-  // Próximas salidas seleccionadas
+  // 7. Próximas salidas seleccionadas (Pág. 26)
   salidas: [
     {
       foto: 'img/destinos/card-rio.jpg',
@@ -99,27 +101,37 @@ window.NOMADE_CONFIG = {
     }
   ],
 
-  // Sin testimonios (se ocultan solos)
+  // 8. Testimonios (vacío oculta la sección automáticamente)
   viajeros: [],
 
-  // Contratapa · Tus planes de suscripción para agencias minoristas
+  // 9. Contratapa · Planes de suscripción para agencias minoristas (se oculta en clientes activos)
   venta: {
     titulo: '¿Querés esta revista con la marca de tu agencia?',
     texto: 'Personalizamos portada, contratapa y consultas directas a tu WhatsApp.',
-    planes: [
-      { nombre: 'Plan mensual', texto: 'Edición renovada cada mes con tu marca', precio: '' },
-      { nombre: 'Plan anual', texto: '12 ediciones personalizadas + prioridad', precio: '' }
+        planes: [
+      {
+        nombre: 'Plan Mensual',
+        texto: 'Edición renovada cada mes con tu marca, sin permanencia',
+        precio: 'USD 25 / mes'
+      },
+      {
+        nombre: 'Plan Anual',
+        texto: '12 ediciones personalizadas (2 meses bonificados) + prioridad',
+        precio: 'USD 250 / año'
+      }
     ]
   }
 };
 
-/* ── Clientes Suscriptos (?c=alias) + Modo Demo (?demo=1) ── */
+// =============================================
+// MOTOR DE PERSONALIZACIÓN POR URL (?demo=1 y ?c=cliente)
+// =============================================
 (() => {
   const params = new URLSearchParams(location.search);
   const cfg = window.NOMADE_CONFIG;
   if (!cfg) return;
 
-  // 1. MODO DEMO (?demo=1 o ?agencia=Nombre+Agencia&color=%230E9F6E)
+  // A. MODO DEMO (?demo=1 o ?agencia=Nombre+Agencia&color=%230E9F6E&acento=%2310B981)
   if (params.has('demo') || params.has('agencia')) {
     const nombreDemo = params.get('agencia') || 'Tu Agencia de Viajes';
     const colorDemo = params.get('color');
@@ -134,7 +146,7 @@ window.NOMADE_CONFIG = {
     cfg.minorista.email = cfg.agencia.email;
     cfg.minorista.direccion = 'Tu ciudad · Tu dirección';
 
-if (colorDemo) {
+    if (colorDemo) {
       cfg.tema['--color-primario'] = colorDemo;
       cfg.tema['--color-acento-texto'] = colorDemo;
     }
@@ -145,7 +157,7 @@ if (colorDemo) {
     return;
   }
 
-  // 2. CLIENTES SUSCRIPTOS (?c=alias-agencia)
+  // B. CLIENTES SUSCRIPTOS (?c=alias-agencia)
   const CLIENTES = {
     'horizonte': {
       nombre: 'Horizonte Viajes',
@@ -183,7 +195,10 @@ if (colorDemo) {
   cfg.minorista.whatsapp = cliente.whatsapp || '';
   cfg.minorista.email = cliente.email || '';
   cfg.minorista.direccion = cliente.direccion || '';
+
   if (cliente.colorPrimario) cfg.tema['--color-primario'] = cliente.colorPrimario;
   if (cliente.colorAcento) cfg.tema['--color-acento'] = cliente.colorAcento;
+
+  // Oculta los planes de suscripción en las revistas entregadas a clientes finales
   delete cfg.venta;
 })();
