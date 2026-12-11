@@ -9,7 +9,7 @@ window.NOMADE_CONFIG = {
     descriptor: 'Revista digital de turismo',
     edicion: 'Enero 2027',
     logo: 'img/nomade-icono.svg',
-    agenciaTapa: 'Horizonte Viajes',
+    agenciaTapa: 'Tu Agencia de Viajes',
     destinoDelMes: {
       nombre: 'Estambul',
       foto: 'img/destinos/card-estambul.jpg'
