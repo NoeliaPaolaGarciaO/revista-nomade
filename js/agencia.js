@@ -40,11 +40,11 @@ window.NOMADE_CONFIG = {
   // 3. Agencia minorista por defecto (se reemplaza con ?c=alias o ?demo=1)
   minorista: {
     rotulo: 'Tu agencia de viajes',
-    nombre: 'Horizonte Viajes',
+    nombre: 'Tu Agencia de Viajes',
     logo: 'img/logo-horizonte.jpg',
     lema: 'Asesoramiento personalizado para tu próximo destino.',
     whatsapp: '+54 9 291 000-0000',
-    email: 'consultas@horizonteviajes.com',
+    email: 'consultas@tuagenciadeviajes.com',
     direccion: 'Bahía Blanca, Buenos Aires'
   },
 
@@ -104,18 +104,18 @@ window.NOMADE_CONFIG = {
   // 8. Testimonios (vacío oculta la sección automáticamente)
   viajeros: [],
 
-  // 9. Contratapa · Planes de suscripción (se oculta automáticamente en clientes activos)
+// 9. Contratapa · Planes de suscripción (se oculta automáticamente en clientes activos)
   venta: {
     titulo: '¿Querés esta revista con la marca de tu agencia?',
     texto: 'Personalizamos portada, contratapa y consultas directas a tu WhatsApp.',
     planes: [
       {
-        nombre: 'Plan Mensual',
+        nombre: 'Plan Mensual · Lanzamiento',
         texto: 'Edición renovada cada mes con tu marca, sin permanencia',
         precio: 'USD 25 / mes'
       },
       {
-        nombre: 'Plan Anual',
+        nombre: 'Plan Anual · Oferta Lanzamiento',
         texto: '12 ediciones personalizadas (equivale a USD 8,33/mes) + prioridad',
         precio: 'USD 100 / año'
       }
