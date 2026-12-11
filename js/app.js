@@ -1,54 +1,25 @@
 // =============================================
-// NÓMADE · js/app.js
+// NÓMADE · js/app.js — Motor editorial, flipbook 3D y navegación móvil
 // =============================================
 
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => document.querySelectorAll(s);
-const h = (tag, cls, txt) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, txt ? { textContent: txt } : {});
-const iniciales = (n = '') => n.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p.charAt(0).toUpperCase()).join('');
-const filas = (el, attr) => el.getAttribute(attr).trim().split('\n').map((l) => l.split('|').map((s) => s.trim()));
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = (tag, cls, txt) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (txt !== undefined) el.textContent = txt;
+  return el;
+};
+const iniciales = (n) =>
+  String(n ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
 
-/* ───────── 0. RENDER COMPACTO DE LISTAS ───────── */
-$$('[data-datos]').forEach((ul) => filas(ul, 'data-datos').forEach((p) => {
-  if (p.at(0)) ul.append(Object.assign(h('li'), { innerHTML: `<span class="dato-titulo">${p.at(0)}</span><p>${p.at(1) ?? ''}</p>` }));
-}));
-
-$$('[data-tarjetas]').forEach((ul) => filas(ul, 'data-tarjetas').forEach((p) => {
-  if (!p.at(2)) return;
-  const li = h('li', 'tarjeta');
-  li.innerHTML = `<div class="tarjeta-foto"><img class="tarjeta-img" src="${p.at(0)}" alt="${p.at(2)}"></div>
-    <div class="tarjeta-cuerpo"><span class="tarjeta-pais">${p.at(1)}</span><h3>${p.at(2)}</h3><p>${p.at(3)}</p>
-    ${p.at(4) ? `<div class="tarjeta-pie"><a class="enlace" href="${p.at(4)}">Leer artículo →</a></div>` : ''}</div>`;
-  ul.append(li);
-}));
-
-$$('[data-platos]').forEach((ul) => filas(ul, 'data-platos').forEach((p) => {
-  if (!p.at(2)) return;
-  const li = h('li', 'plato');
-  li.innerHTML = `
-    <div class="plato-foto"><img class="plato-img" src="${p.at(0)}" alt="${p.at(2)}"></div>
-    <div class="plato-cuerpo">
-      <div class="plato-cabecera"><span class="plato-pais">${p.at(1)}</span><h3>${p.at(2)}</h3></div>
-      <p class="plato-desc">${p.at(3)}</p>
-    </div>`;
-  ul.append(li);
-}));
-
-$$('[data-check]').forEach((ul) => filas(ul, 'data-check').forEach((p) => {
-  if (p.at(0)) ul.append(Object.assign(h('li'), { innerHTML: `<label><input type="checkbox" id="${p.at(0)}"><span>${p.at(1)}</span></label>` }));
-}));
-
-$$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
-  if (c.at(0)) { const tr = h('tr'); c.forEach((txt) => tr.append(h('td', '', txt))); tb.append(tr); }
-}));
-
-/* ───────── 1. MARCA ───────── */
 /* ───────── 1. MARCA Y CONTENIDO DINÁMICO ───────── */
 (() => {
   const cfg = window.NOMADE_CONFIG || window.CONFIG_REVISTA || {};
   const { revista = {}, agencia = {}, minorista = {} } = cfg;
   const esUrl = (u) => /^https?:\/\//i.test(u ?? '');
-  const enlace = (txt, href, cls) => Object.assign(h('a', cls, txt), { href }, esUrl(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+  const enlace = (txt, href, cls) =>
+    Object.assign(h('a', cls, txt), { href }, esUrl(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
   const solo = (t) => String(t).replace(/[^\d+]/g, '');
 
   // Leer parámetros de URL directamente (?demo=1&agencia=...&color=...&acento=...)
@@ -88,14 +59,22 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
     }
   }
 
-  // Aplicar paleta de colores (base, cliente ?c=... o modo ?demo=1)
+  // Aplicar paleta de colores al :root
   Object.entries(cfg.tema ?? {}).forEach(([clave, valor]) => {
     if (clave.startsWith('--') && valor) {
       document.documentElement.style.setProperty(clave, valor);
     }
   });
 
-  // 1. Logos (Noelia García y Horizonte Viajes / Agencia Demo)
+  // Aplicar todos los textos dinámicos [data-texto]
+  $$('[data-texto]').forEach((el) => {
+    const ruta = el.dataset.texto.split('.');
+    const clave = ruta.pop();
+    const padre = ruta.reduce((o, k) => o?.[k], cfg);
+    if (padre?.[clave]) el.textContent = padre[clave];
+  });
+
+  // Logos (Noelia García y Agencia Minorista)
   $$('[data-logo]').forEach((caja) => {
     caja.classList.toggle('insignia--oscura', agencia.logoFondo === 'oscuro');
     const fallback = () => caja.replaceChildren(h('span', 'insignia-iniciales', iniciales(agencia.nombre) || 'NG'));
@@ -106,7 +85,7 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
   });
 
   $$('[data-logo-minorista]').forEach((caja) => {
-    const nombreMin = minorista.nombre || revista.agenciaTapa || 'HV';
+    const nombreMin = minorista.nombre || revista.agenciaTapa || 'TA';
     const fallback = () => caja.replaceChildren(h('span', 'insignia-iniciales', iniciales(nombreMin)));
     if (!minorista.logo) return fallback();
     const img = Object.assign(new Image(), { alt: nombreMin, src: minorista.logo });
@@ -114,7 +93,7 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
     caja.replaceChildren(img);
   });
 
-  // 2. Contactos en Contratapa (Horizonte Viajes + Noelia García)
+  // Contactos en Contratapa
   const armarContacto = (listaEl, datos) => {
     if (!listaEl) return;
     const filasContacto = datos.filter((x) => x.at(1));
@@ -144,6 +123,7 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
     redes.hidden = !redes.children.length;
   }
 
+  // Renderizado de tarjetas (Operadores, Salidas, Viajeros)
   const tarjeta = ({ foto, pais, titulo: t, texto, fecha, consulta, cita }) => {
     const min = h('div', 'tarjeta-foto');
     if (foto) min.append(Object.assign(h('img', 'tarjeta-img'), { alt: t, src: foto }));
@@ -167,6 +147,7 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
 
   const quitar = (n) => $$(`[data-requiere="${n}"]`).forEach((el) => el.remove());
 
+  // Operadores aliados
   const operadores = (cfg.operadores ?? []).filter((op) => op?.logo).slice(0, 9);
   const grillaOp = $('#operadores-lista');
   if (grillaOp) {
@@ -181,7 +162,6 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
         const img = Object.assign(new Image(), { src: op.logo, alt: op.nombre || 'Operador aliado' });
         img.addEventListener('error', () => li.remove(), { once: true });
         caja.append(img);
-
         if (esUrl(op.web)) {
           const a = Object.assign(h('a', 'operador-link'), { href: op.web, target: '_blank', rel: 'noopener noreferrer', title: op.nombre || '' });
           a.append(caja);
@@ -194,6 +174,7 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
     }
   }
 
+  // Ofertas de operadores
   const ofertasOp = (cfg.ofertasOperadores ?? []).filter((o) => o?.titulo).slice(0, 3);
   const listaOfertasOp = $('#ofertas-operadores-lista');
   if (listaOfertasOp) {
@@ -208,27 +189,29 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
     }
   }
 
+  // Próximas salidas
   const salidas = (cfg.salidas ?? []).filter((s) => s?.titulo).slice(0, 3);
   const listaSalidas = $('#salidas-lista');
-  if (!salidas.length) {
-    quitar('salidas');
-  } else if (listaSalidas) {
+  if (!salidas.length) quitar('salidas');
+  else if (listaSalidas) {
     salidas.forEach((s) =>
       listaSalidas.append(tarjeta({ ...s, consulta: s.fecha ? `${s.titulo} (${s.fecha})` : s.titulo }))
     );
   }
 
+  // Testimonios
   const viajeros = (cfg.viajeros ?? []).filter((v) => v?.nombre && v?.frase).slice(0, 3);
   if (!viajeros.length) quitar('viajeros');
   else viajeros.forEach((v) => $('#viajeros-lista')?.append(tarjeta({ foto: v.foto, pais: v.destino, titulo: v.nombre, texto: v.frase, cita: true })));
 
+  // Planes comerciales en Contratapa
   const cajaVenta = $('#venta');
   if (cfg.venta?.planes?.length && cajaVenta) {
     const ul = h('ul', 'planes');
     cfg.venta.planes.forEach((plan) => {
       const li = h('li', 'plan');
       const btn = Object.assign(h('a', 'boton', 'Consultar'), { href: '#' });
-      btn.dataset.consultar = `${revista.nombre ?? 'Revista'} · plan ${plan.nombre}`;
+      btn.dataset.consultar = `${revista.nombre ?? 'Revista'} · ${plan.nombre}`;
       li.append(h('strong', '', plan.nombre), h('span', '', plan.texto), plan.precio ? h('b', '', plan.precio) : '', btn);
       ul.append(li);
     });
@@ -236,210 +219,208 @@ $$('[data-frases]').forEach((tb) => filas(tb, 'data-frases').forEach((c) => {
     cajaVenta.hidden = false;
   }
 
-  const selloTapa = $('[data-sello-tapa]');
-  if (selloTapa) {
-    if (revista.selloTapa) selloTapa.src = revista.selloTapa;
-    else selloTapa.remove();
-  }
-
+  // Botones Consultar -> WhatsApp directo
   const redUrl = (agencia.redes ?? []).find((r) => esUrl(r.url))?.url ?? '';
   $$('[data-consultar]').forEach((b) => {
     const asunto = b.dataset.consultar || 'una propuesta de la revista';
     const msg = encodeURIComponent(`Hola! Te consulto desde la revista digital por: ${asunto}`);
-    const waDestino = minorista.whatsapp || agencia.whatsapp || '';
-    const dig = String(waDestino).replace(/\D/g, '');
-    const href = dig
-      ? `https://wa.me${dig}?text=${msg}`
-      : agencia.email
-        ? 'mailto:' + agencia.email + '?subject=' + encodeURIComponent(asunto) + '&body=' + msg
-        : esUrl(agencia.web) ? agencia.web : redUrl;
-    if (!href) {
-      b.hidden = true;
-      return;
-    }
-    b.href = href;
-    b.target = '_blank';
-    b.rel = 'noopener noreferrer';
-    b.addEventListener('click', (e) => e.stopPropagation());
-  });
+const waDestino = b.closest('#venta') ? agencia.whatsapp : (minorista.whatsapp || agencia.whatsapp || '');
+const dig = String(waDestino).replace(/\D/g, '');
+const href = dig
+? https://wa.me{dig}?text=${msg}
+: agencia.email
+? 'mailto:' + agencia.email + '?subject=' + encodeURIComponent(asunto) + '&body=' + msg
+: esUrl(agencia.web) ? agencia.web : redUrl;
+if (!href) {
+b.hidden = true;
+return;
+}
+b.href = href;
+b.target = '_blank';
+b.rel = 'noopener noreferrer';
+b.addEventListener('click', (e) => e.stopPropagation());
+});
 })();
-
-/* ───────── 2. LIBRO (FLIPBOOK) ───────── */
-class Flipbook {
-constructor(contenedor, onCambio) {
-this.contenedor = contenedor;
-this.onCambio = onCambio;
-this.indice = 0;
-this.ocupado = false;
-this.pendiente = null;
-this.temporizador = null;
-this.paginas = this.armar();
-this.hojas = Array.from(contenedor.querySelectorAll('.hoja'));
+/* ───────── 2. MOTOR DEL FLIPBOOK 3D Y MÓVIL ───────── */
+(() => {
+const libro = $('#flipbook') || $('.flipbook');
+const hojas = $$('.hoja', libro);
+const paginas = $$('.pagina', libro);
+if (!libro || !hojas.length) return;
+const ind = $('#indicador') || $('.nav-ind');
+const totalPaginas = paginas.length;
+let actual = 0; // Índice de página actual (0 a totalPaginas - 1)
+const esMovil = () => window.innerWidth <= 768;
+// Asignar folios automáticos
+paginas.forEach((p, idx) => {
+if (idx > 0 && idx < totalPaginas - 1 && !$('.folio', p)) {
+p.append(h('span', 'folio', String(idx + 1).padStart(2, '0')));
 }
-get total() {
-return this.hojas.length;
+});
+// Crear esquinas interactivas en cada página
+paginas.forEach((p, idx) => {
+const esPar = idx % 2 === 1;
+const esq = h('button', esquina ${esPar ? 'esquina--izq' : 'esquina--der'});
+esq.type = 'button';
+esq.setAttribute('aria-label', esPar ? 'Página anterior' : 'Página siguiente');
+esq.addEventListener('click', (e) => {
+e.stopPropagation();
+esPar ? retroceder() : avanzar();
+});
+p.append(esq);
+});
+function render() {
+if (esMovil()) {
+// Modo Celular: muestra 1 página limpia por vez y permite pasar de a una
+hojas.forEach((hoja, iHoja) => {
+const idxFrente = iHoja * 2;
+const idxDorso = iHoja * 2 + 1;
+const frente = $('.pagina--frente', hoja);
+const dorso = $('.pagina--dorso', hoja);
+hoja.style.transform = 'none';
+hoja.style.zIndex = (idxFrente === actual || idxDorso === actual) ? '10' : '1';
+if (frente) {
+frente.style.display = idxFrente === actual ? 'flex' : 'none';
+frente.style.transform = 'none';
 }
-get izq() {
-return this.indice > 0 ? this.paginas.at(2 * this.indice - 1) : null;
+if (dorso) {
+dorso.style.display = idxDorso === actual ? 'flex' : 'none';
+dorso.style.transform = 'none';
 }
-get der() {
-return this.indice < this.total ? this.paginas.at(2 * this.indice) : null;
+});
+if (ind) {
+ind.textContent = actual === 0 ? 'Tapa' : ${actual + 1} / ${totalPaginas};
 }
-get etiqueta() {
-return this.izq?.dataset.etiqueta ?? this.der?.dataset.etiqueta ?? '';
-}
-get id() {
-return this.izq?.id || this.der?.id || '';
-}
-aperturaDeId(id) {
-const p = id ? this.paginas.findIndex((pg) => pg.id === id) : -1;
-return p === -1 ? -1 : Math.ceil(p / 2);
-}
-ir(n, animar = true) {
-if (n < 0 || n > this.total) return;
-if (this.ocupado) {
-this.pendiente = n;
 return;
 }
-if (n === this.indice && animar) return;
-const previo = this.indice;
-this.indice = n;
-this.render(previo, animar);
-}
-armar() {
-const paginas = Array.from(this.contenedor.querySelectorAll(':scope > .pagina'));
-if (paginas.length % 2) {
-const relleno = h('article', 'pagina pagina--papel-alt pagina--sin-folio');
-relleno.setAttribute('aria-hidden', 'true');
-paginas.push(relleno);
-}
-const hojas = [];
-for (let i = 0; i < paginas.length; i += 2) {
-const hoja = h('div', 'hoja');
-const [frente, dorso] = [paginas.at(i), paginas.at(i + 1)];
-frente.classList.add('pagina--frente');
-dorso.classList.add('pagina--dorso');
-frente.prepend(h('span', 'lomo'));
-dorso.prepend(h('span', 'lomo'));
-hoja.append(frente, dorso);
-hojas.push(hoja);
-}
-this.contenedor.replaceChildren(...hojas);
-return paginas;
-}
-render(previo, animar) {
-clearTimeout(this.temporizador);
-this.contenedor.classList.toggle('sin-animacion', !animar);
-const total = this.total;
-const movidas = Math.abs(this.indice - previo);
-this.hojas.forEach((hoja, i) => {
-const volteada = i < this.indice;
-const viajando = animar && (volteada ? i >= previo : i < previo);
+// Modo Escritorio / Tablet horizontal: libro 3D de doble página
+const hojaActual = Math.ceil(actual / 2);
+hojas.forEach((hoja, i) => {
+const frente = $('.pagina--frente', hoja);
+const dorso = $('.pagina--dorso', hoja);
+if (frente) frente.style.display = '';
+if (dorso) dorso.style.display = '';
+const volteada = i < hojaActual;
 hoja.classList.toggle('volteada', volteada);
-hoja.style.zIndex = viajando ? total * 2 + (volteada ? i : total - i) : volteada ? i + 1 : total - i;
+hoja.style.transform = volteada ? 'rotateY(-180deg)' : 'rotateY(0deg)';
+hoja.style.zIndex = volteada ? String(i + 1) : String(hojas.length - i + 10);
 });
-this.contenedor.dataset.estado = this.indice === 0 ? 'portada' : this.indice === total ? 'contratapa' : 'abierto';
-this.onCambio?.(this);
-if (!animar || !movidas) {
-this.ocupado = false;
+if (ind) {
+if (actual === 0) ind.textContent = 'Tapa';
+else if (actual >= totalPaginas - 1) ind.textContent = 'Contratapa';
+else {
+const izq = hojaActual * 2;
+ind.textContent = ${izq}–${Math.min(izq + 1, totalPaginas)} / ${totalPaginas};
+}
+}
+}
+function irA(indice) {
+actual = Math.max(0, Math.min(totalPaginas - 1, indice));
+render();
+}
+function avanzar() {
+irA(actual + (esMovil() ? 1 : actual === 0 ? 1 : 2));
+}
+function retroceder() {
+irA(actual - (esMovil() ? 1 : actual <= 2 ? 1 : 2));
+}
+// Enlaces internos (#indice, #estambul, #operadores, etc.)
+$$('[data-ir], a[href^="#"]').forEach((link) => {
+link.addEventListener('click', (e) => {
+const destino = link.dataset.ir || link.getAttribute('href')?.slice(1);
+if (!destino) return;
+const idx = paginas.findIndex((p) => p.id === destino);
+if (idx !== -1) {
+e.preventDefault();
+irA(idx);
+}
+});
+});
+// Teclado (Flechas)
+document.addEventListener('keydown', (e) => {
+if (e.key === 'ArrowRight') avanzar();
+if (e.key === 'ArrowLeft') retroceder();
+});
+// Deslizamiento táctil (Swipe en celular) y toque en bordes
+let toqueX = 0;
+let toqueY = 0;
+libro.addEventListener('touchstart', (e) => {
+toqueX = e.touches[0].clientX;
+toqueY = e.touches[0].clientY;
+}, { passive: true });
+libro.addEventListener('touchend', (e) => {
+if (e.target.closest('a, button, input, label')) return;
+const dx = toqueX - e.changedTouches[0].clientX;
+const dy = toqueY - e.changedTouches[0].clientY;
+// Si deslizó horizontalmente
+if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+dx > 0 ? avanzar() : retroceder();
 return;
 }
-this.ocupado = true;
-this.temporizador = setTimeout(() => {
-this.ocupado = false;
-const sig = this.pendiente;
-this.pendiente = null;
-if (sig !== null && sig !== this.indice) this.ir(sig);
-}, 760);
+// Si tocó el tercio izquierdo o derecho de la pantalla en celular
+if (esMovil() && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+const ancho = window.innerWidth;
+if (toqueX > ancho * 0.65) avanzar();
+else if (toqueX < ancho * 0.35) retroceder();
 }
-}
-const elFlipbook = $('#flipbook');
-const fb = new Flipbook(elFlipbook, (libro) => {
-const total = libro.total;
-const idx = libro.indice;
-if ($('#indice-rapido')) $('#indice-rapido').textContent = libro.etiqueta || 'Tapa';
-if ($('#btn-prev')) $('#btn-prev').disabled = idx === 0;
-if ($('#btn-next')) $('#btn-next').disabled = idx >= total;
-if (libro.id && location.hash !== '#' + libro.id) history.replaceState(null, '', '#' + libro.id);
-});
-$('#btn-prev')?.addEventListener('click', () => fb.ir(fb.indice - 1));
-$('#btn-next')?.addEventListener('click', () => fb.ir(fb.indice + 1));
-elFlipbook.addEventListener('click', (e) => {
-if (e.target.closest('a, button, input, label, select')) return;
-const rect = elFlipbook.getBoundingClientRect();
-const x = e.clientX - rect.left;
-if (x < rect.width * 0.3) fb.ir(fb.indice - 1);
-else if (x > rect.width * 0.7) fb.ir(fb.indice + 1);
-});
-document.addEventListener('keydown', (e) => {
-if (e.target.matches('input, textarea, select')) return;
-if (e.key === 'ArrowRight' || e.key === 'PageDown') fb.ir(fb.indice + 1);
-if (e.key === 'ArrowLeft' || e.key === 'PageUp') fb.ir(fb.indice - 1);
-});
-document.addEventListener('click', (e) => {
-const enlace = e.target.closest('a[href^="#"]');
-if (!enlace) return;
-const id = enlace.getAttribute('href').slice(1);
-const apertura = fb.aperturaDeId(id);
-if (apertura !== -1) {
-e.preventDefault();
-fb.ir(apertura);
-}
-});
-let toqueX = 0;
-elFlipbook.addEventListener('touchstart', (e) => { toqueX = e.changedTouches[0].clientX; }, { passive: true });
-elFlipbook.addEventListener('touchend', (e) => {
-const diff = e.changedTouches[0].clientX - toqueX;
-if (Math.abs(diff) > 40) diff < 0 ? fb.ir(fb.indice + 1) : fb.ir(fb.indice - 1);
 }, { passive: true });
-const idHash = location.hash.slice(1);
-const aperturaInicial = fb.aperturaDeId(idHash);
-fb.ir(aperturaInicial > 0 ? aperturaInicial : 0, false);
-elFlipbook.classList.add('listo');
-/* ───────── 3. NÚMEROS EN EL ÍNDICE ───────── */
-$$('[data-folio-de]').forEach((el) => {
-const i = fb.paginas.findIndex((p) => p.id === el.dataset.folioDe);
-el.textContent = i === -1 ? '' : String(i + 1).padStart(2, '0');
-});
-/* ───────── 4. LISTA DE VERIFICACIÓN, FOTOS ROTAS Y PWA ───────── */
-const casillas = Array.from($$('.checklist input[type="checkbox"]'));
-const contarListas = () => {
-if ($('#checklist-progreso')) {
-$('#checklist-progreso').textContent = casillas.filter((c) => c.checked).length + ' de ' + casillas.length + ' listas';
+window.addEventListener('resize', render);
+// Abrir en hash si viene en la URL (ej. #operadores)
+if (location.hash) {
+const idxHash = paginas.findIndex((p) => p.id === location.hash.slice(1));
+if (idxHash !== -1) actual = idxHash;
 }
+render();
+/* ───────── 3. CHECKLIST INTERACTIVO + COMPARTIR + PWA ───────── */
+const CLAVE_CHECK = 'nomade_checklist_v1';
+const guardados = JSON.parse(localStorage.getItem(CLAVE_CHECK) || '{}');
+$$('.lista-check input[type="checkbox"]').forEach((chk, i) => {
+const key = chk.id || item_${i};
+if (guardados[key]) chk.checked = true;
+chk.addEventListener('change', () => {
+guardados[key] = chk.checked;
+localStorage.setItem(CLAVE_CHECK, JSON.stringify(guardados));
+});
+});
+// Botón Compartir
+const btnCompartir = $('#btn-compartir') || $('[data-compartir]');
+if (btnCompartir) {
+btnCompartir.addEventListener('click', async () => {
+const datos = {
+title: document.title,
+text: 'Mirá esta revista digital de turismo interactiva:',
+url: location.href
 };
-casillas.forEach((c) => {
-try { c.checked = localStorage.getItem('nomade:check:' + c.id) === '1'; } catch {}
-c.addEventListener('change', () => {
-try { localStorage.setItem('nomade:check:' + c.id, c.checked ? '1' : '0'); } catch {}
-contarListas();
-});
-});
-contarListas();
-$$('img.pagina-foto, img.tarjeta-img, img.plato-img').forEach((img) => {
-const quitar = () => {
-const caja = img.parentElement;
-if (!caja) return;
-caja.classList.add('sin-foto');
-if (caja.closest('.tarjeta--cita')) caja.append(h('span', 'insignia-iniciales', iniciales(img.alt)));
-img.remove();
-};
-img.complete && !img.naturalWidth ? quitar() : img.addEventListener('error', quitar, { once: true });
-});
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
-let eventoInstalar;
-const btnInstalar = $('#btn-instalar');
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); eventoInstalar = e; if (btnInstalar) btnInstalar.hidden = false; });
-addEventListener('appinstalled', () => { if (btnInstalar) btnInstalar.hidden = true; });
-btnInstalar?.addEventListener('click', async () => { eventoInstalar?.prompt(); await eventoInstalar?.userChoice; if (btnInstalar) btnInstalar.hidden = true; });
-const btnCompartir = $('#btn-compartir');
-btnCompartir?.addEventListener('click', async () => {
-const url = location.href.split('#').at(0);
+if (navigator.share) {
+try { await navigator.share(datos); } catch {}
+} else {
 try {
-if (navigator.share) return await navigator.share({ title: document.title, url });
-await navigator.clipboard.writeText(url);
+await navigator.clipboard.writeText(location.href);
 const orig = btnCompartir.textContent;
 btnCompartir.textContent = '¡Link copiado!';
 setTimeout(() => { btnCompartir.textContent = orig; }, 2000);
 } catch {}
+}
 });
+}
+// Botón Instalar App (PWA)
+let eventoInstall = null;
+const btnInstalar = $('#btn-instalar') || $('[data-instalar]');
+window.addEventListener('beforeinstallprompt', (e) => {
+e.preventDefault();
+eventoInstall = e;
+if (btnInstalar) btnInstalar.hidden = false;
+});
+if (btnInstalar) {
+btnInstalar.addEventListener('click', async () => {
+if (!eventoInstall) return;
+eventoInstall.prompt();
+await eventoInstall.userChoice;
+eventoInstall = null;
+});
+}
+// Registro de Service Worker
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+})();
