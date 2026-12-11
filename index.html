@@ -7,6 +7,15 @@
   <meta name="description" content="Conocé Nómade: la revista digital interactiva marca blanca para agencias de viajes y operadores turísticos.">
   <meta name="author" content="Noelia García">
   <link rel="icon" href="img/nomade-icono.svg" type="image/svg+xml">
+
+  <!-- Vista previa al compartir (WhatsApp, LinkedIn, redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.io">
+  <meta property="og:title" content="Nómade · Tu revista digital de turismo">
+  <meta property="og:description" content="La revista digital interactiva marca blanca para agencias de viajes y operadores turísticos.">
+  <meta property="og:image" content="https://github.io">
+
+  <!-- Tipografías -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -327,23 +336,22 @@
       display: block;
     }
     .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .card p { font-size: 0.92rem; color: var(--suave); }
-
-    /* Planes y Tarifas */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .plan-card {
-      padding: 34px;
-      border-radius: 24px;
-      border: 1px solid var(--borde);
-      background: var(--tarjeta);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .plan-card--destacado {
-      background: var(--primario);
-      color: #fff;
-      border-color: transparent;
+.card p { font-size: 0.92rem; color: var(--suave); }
+/* Planes y Tarifas */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.plan-card {
+padding: 34px;
+border-radius: 24px;
+border: 1px solid var(--borde);
+background: var(--tarjeta);
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+.plan-card--destacado {
+background: var(--primario);
+color: #fff;
+border-color: transparent;
 box-shadow: 0 20px 44px rgba(27, 35, 73, 0.22);
 }
 .plan-etiqueta {
@@ -394,10 +402,10 @@ footer a:hover { text-decoration: underline; }
 .topbar-link { display: none; }
 .hero { padding-top: 16px; }
 }
-    </style>
+  </style>
 </head>
 <body>
-  <!-- Encabezado y Navegación -->
+
   <header class="topbar">
     <a class="marca" href="#">
       <img src="img/nomade-icono.svg" alt="Nómade">
@@ -407,38 +415,113 @@ footer a:hover { text-decoration: underline; }
       <a class="topbar-link" href="#como-funciona">Cómo funciona</a>
       <a class="topbar-link" href="#planes-agencias">Agencias</a>
       <a class="topbar-link" href="#planes-operadores">Operadores</a>
-      <a class="btn btn--primario btn--chico" href="revista.html?demo=1">Ver revista demo</a>
+      <a class="btn btn--primario btn--chico" href="revista.html?demo=1&agencia=Tu+Agencia+de+Viajes">Ver revista demo</a>
     </nav>
   </header>
 
-  <!-- Contenido Principal -->
   <main class="contenedor">
-    <!-- Sección Hero y Mockup Interactivo -->
+
+    <!-- HERO -->
     <section class="hero">
       <div>
-        <span class="pill">Revista digital de turismo</span>
+        <span class="pill">Lanzamiento · Revista digital de turismo</span>
         <h1>Tu agencia, en formato <em>revista interactiva</em>.</h1>
-        <p>Fidelizá a tus pasajeros cada mes con 28 páginas de destinos y guías listas para compartir por WhatsApp con tu logo.</p>
+        <p>Fidelizá a tus pasajeros cada mes con 28 páginas de destinos, gastronomía y guías de viaje listas para compartir por WhatsApp, con tu logo, tus colores y consultas directas a tu chat.</p>
         <div class="hero-acciones">
-          <a id="btn-wa-agencia" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--primario">Adquirir para mi agencia</a>
-          <a id="btn-wa-colab" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Colaborar como operador</a>
-          <a href="revista.html?demo=1" class="btn btn--secundario">Abrir revista demo →</a>
+          <a id="btn-wa-agencia" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--primario">Anotar mi agencia</a>
+          <a id="btn-wa-colab" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Colaborar como operador</a>
+          <a href="revista.html?demo=1&agencia=Tu+Agencia+de+Viajes" class="btn btn--secundario">Abrir revista demo →</a>
         </div>
       </div>
+
       <div class="mockup-wrap">
         <div class="telefono">
           <div class="pantalla">
+
+            <!-- Vista 1: Portada -->
             <div class="vista v-portada activa" id="vista-portada">
-              <div class="v-tags">
-                <span class="v-tag">Revista digital</span>
-                <span class="v-tag v-tag--menta">Edición mensual</span>
+              <div>
+                <div class="v-tags">
+                  <span class="v-tag">Revista digital</span>
+                  <span class="v-tag v-tag--menta">Edición mensual</span>
+                </div>
+                <div class="v-titulo">
+                  <img src="img/nomade-icono.svg" alt="">
+                  <span>nómade</span>
+                </div>
               </div>
+
+              <ul class="v-titulares">
+                <li><span>Destino</span> Estambul</li>
+                <li><span>Experiencias</span> Ideas para vivir cada viaje</li>
+                <li><span>Guía</span> Todo para viajar tranquilo</li>
+              </ul>
+
               <div class="v-pie">
-                <small>Editada por Noelia García</small>
+                <div class="v-badge">
+                  <div class="v-circulo v-circulo--oscuro">
+                    <img src="img/logo.png" alt="Noelia García">
+                  </div>
+                  <div>
+                    <small>Editada por</small>
+                    <strong>Noelia García</strong>
+                  </div>
+                </div>
+                <div class="v-badge">
+                  <div>
+                    <small>Tu agencia</small>
+                    <strong>Tu Marca</strong>
+                  </div>
+                  <div class="v-circulo">TA</div>
+                </div>
               </div>
             </div>
+
+            <!-- Vista 2: Ofertas -->
+            <div class="vista v-interior" id="vista-salidas">
+              <h3>Tus salidas y <em>ofertas del mes</em></h3>
+              <div class="v-card">
+                <img src="img/destinos/card-rio.jpg" alt="Río de Janeiro">
+                <div>
+                  <strong>Río de Janeiro · Grupal</strong>
+                  <span>8 noches + aéreos + traslados.</span>
+                  <span class="v-wa-btn">Consultar por WhatsApp</span>
+                </div>
+              </div>
+              <div class="v-card">
+                <img src="img/destinos/card-estambul.jpg" alt="Turquía y Dubái">
+                <div>
+                  <strong>Turquía Clásica + Dubái</strong>
+                  <span>12 noches con desayuno y visitas.</span>
+                  <span class="v-wa-btn">Consultar por WhatsApp</span>
+                </div>
+              </div>
+              <div class="v-nota-muestra">Cada consulta abre directo el WhatsApp de tu agencia</div>
+            </div>
+
+            <!-- Vista 3: Contenido -->
+            <div class="vista v-interior" id="vista-contenido">
+              <h3>28 páginas de <em>contenido editorial</em></h3>
+              <div class="v-card">
+                <img src="img/destinos/card-italia.jpg" alt="Italia">
+                <div>
+                  <strong>Guías de destinos</strong>
+                  <span>Cuándo ir, imperdibles y tips reales.</span>
+                </div>
+              </div>
+              <div class="v-card">
+                <img src="img/gastro-pasta.jpg" alt="Gastronomía">
+                <div>
+                  <strong>Gastronomía y checklist</strong>
+                  <span>Documentación, equipaje y frases útiles.</span>
+                </div>
+              </div>
+              <div class="v-nota-muestra">Instalable en el celular · Lectura sin conexión</div>
+            </div>
+
           </div>
         </div>
+
         <div class="tabs" role="tablist">
           <button type="button" class="tab activa" data-vista="vista-portada">1. Tu Portada</button>
           <button type="button" class="tab" data-vista="vista-salidas">2. Tus Ofertas</button>
@@ -447,101 +530,135 @@ footer a:hover { text-decoration: underline; }
       </div>
     </section>
 
-    <!-- Cómo Funciona -->
+    <!-- CÓMO FUNCIONA -->
     <section class="seccion" id="como-funciona">
       <div class="seccion-cabecera">
         <span class="pill">Simple y sin fricción</span>
         <h2>Cómo funciona <em>Nómade</em></h2>
+        <p>Nos encargamos del diseño, la redacción y la tecnología para que solo tengas que compartir el enlace con tus clientes.</p>
       </div>
       <div class="grid-3">
         <article class="card">
           <span class="card-num">01 · PERSONALIZACIÓN</span>
-          <h3>Tu marca en portada</h3>
-          <p>Adaptamos la edición mensual con tu logo y colores institucionales.</p>
+          <h3>Tu marca en portada y contratapa</h3>
+          <p>Adaptamos la edición mensual con el logo, los colores institucionales y todos los canales de contacto de tu agencia.</p>
         </article>
         <article class="card">
           <span class="card-num">02 · CONVERSIÓN</span>
-          <h3>WhatsApp directo</h3>
-          <p>Botones de consulta directa con paquetes preseleccionados.</p>
+          <h3>Consultas directas a tu WhatsApp</h3>
+          <p>Todos los botones de paquetes y salidas abren directamente el chat de tu agencia con el destino preseleccionado.</p>
         </article>
         <article class="card">
           <span class="card-num">03 · DIFUSIÓN</span>
-          <h3>Enlace mensual</h3>
-          <p>Un link listo para enviar por WhatsApp o redes sociales.</p>
+          <h3>Un único enlace mensual</h3>
+          <p>Recibís tu link listo para enviar por listas de difusión de WhatsApp, publicar en Instagram o sumar a tu web.</p>
         </article>
       </div>
     </section>
 
-  <!-- Planes Agencias Minoristas -->
+    <!-- PLANES AGENCIAS MINORISTAS -->
     <section class="seccion" id="planes-agencias">
       <div class="seccion-cabecera">
         <span class="pill">Para agencias minoristas</span>
         <h2>Activá tu edición mensual <em>personalizada</em></h2>
+        <p>Tarifas de lanzamiento accesibles para que tu agencia tenga presencia editorial propia todo el año.</p>
       </div>
       <div class="grid-2">
         <article class="plan-card">
           <span class="plan-etiqueta">Sin permanencia</span>
           <h3>Plan Mensual</h3>
           <div class="plan-precio"><strong>USD 25</strong><span>/ mes</span></div>
-          <a id="btn-cta-agencia" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Contratar Plan Mensual →</a>
+          <p class="plan-desc">Renovación mes a mes, ideal para empezar a fidelizar a tus pasajeros sin compromiso a largo plazo.</p>
+          <ul class="plan-lista">
+            <li>✓ Revista personalizada con tu logo y colores</li>
+            <li>✓ Link propio para compartir por WhatsApp</li>
+            <li>✓ Hasta 3 salidas propias destacadas por edición</li>
+            <li>✓ Consultas directas al WhatsApp de tu agencia</li>
+          </ul>
+          <a id="btn-cta-agencia" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Anotarme en Plan Mensual →</a>
         </article>
+
         <article class="plan-card plan-card--destacado">
           <span class="plan-etiqueta">Oferta lanzamiento · USD 8,33/mes</span>
           <h3>Plan Anual</h3>
           <div class="plan-precio"><strong>USD 100</strong><span>/ año (12 ediciones)</span></div>
-          <a id="btn-cta-anual" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--menta">Contratar Plan Anual →</a>
+          <p class="plan-desc">Asegurá las 12 ediciones del año con precio congelado, prioridad de lanzamiento y código QR listo para tu local.</p>
+          <ul class="plan-lista">
+            <li>✓ 12 ediciones mensuales con tu marca</li>
+            <li>✓ Link propio + Código QR para vidriera y redes</li>
+            <li>✓ Actualización prioritaria de tus salidas cada mes</li>
+            <li>✓ Soporte directo y acceso anticipado a cada número</li>
+          </ul>
+          <a id="btn-cta-anual" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--menta">Anotarme en Plan Anual →</a>
         </article>
       </div>
     </section>
 
-<!-- Planes Operadores Mayoristas -->
+    <!-- PLANES OPERADORES MAYORISTAS -->
     <section class="seccion" id="planes-operadores">
       <div class="seccion-cabecera">
         <span class="pill">Operadores &amp; Aliados B2B</span>
         <h2>Sumá tu marca en la <em>próxima edición</em></h2>
+        <p>Posicioná tus cupos confirmados y salidas grupales frente a agencias minoristas y viajeros finales.</p>
       </div>
       <div class="grid-2">
         <article class="plan-card">
           <span class="plan-etiqueta">Sin permanencia</span>
           <h3>Plan Mensual Operadores</h3>
-          <div class="plan-precio"><strong>USD 25</strong><span>/ mes</span></div>
-          <a id="btn-cta-colab" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Contratar Plan Mensual →</a>
+                    <div class="plan-precio"><strong>USD 25</strong><span>/ mes</span></div>
+          <p class="plan-desc">Presencia institucional y comercial en la edición mensual de la revista.</p>
+          <ul class="plan-lista">
+            <li>✓ Isologotipo en la sección Operadores Aliados</li>
+            <li>✓ Enlace directo a tu web o portal de reservas</li>
+            <li>✓ 1 propuesta destacada en Oferta Operadores</li>
+          </ul>
+          <a id="btn-cta-colab" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Colaborar en Plan Mensual →</a>
         </article>
+
         <article class="plan-card plan-card--destacado">
           <span class="plan-etiqueta">Máxima exposición anual · USD 8,33/mes</span>
           <h3>Plan Anual Operadores</h3>
           <div class="plan-precio"><strong>USD 100</strong><span>/ año (12 ediciones)</span></div>
-          <a id="btn-cta-partner" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--menta">Contratar Plan Anual →</a>
+          <p class="plan-desc">Presencia sostenida durante las 12 ediciones del año con espacio ampliado para tus programas.</p>
+          <ul class="plan-lista">
+            <li>✓ Isologotipo fijo durante las 12 ediciones</li>
+            <li>✓ Hasta 3 salidas destacadas por mes en Oferta Operadores</li>
+            <li>✓ Renovación mensual de tarifas y cupos confirmados</li>
+          </ul>
+          <a id="btn-cta-partner" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--menta">Colaborar en Plan Anual →</a>
         </article>
       </div>
       <p class="nota-cambio">* Los valores expresados en USD pueden abonarse en dólares o en pesos argentinos al tipo de cambio oficial / MEP del día.</p>
     </section>
 
-    <!-- Pie de página -->
-    <footer>
-      <p>© 2026 <strong>Nómade</strong> · Creada y editada por Noelia García.</p>
-      <div>
-        <a href="https://instagram.com/soynoelia.garcia" target="_blank" rel="noopener noreferrer">Instagram</a> ·
-        <a href="https://linkedin.com/in/noeliapgarcia" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-        <a href="https://substack.com/@noepgarcia" target="_blank" rel="noopener noreferrer">Substack</a>
-      </div>
-    </footer>
   </main>
+
+  <footer>
+    <p style="margin-bottom: 8px;">© 2026 <strong>Nómade</strong> · Creada y editada por Noelia García. Todos los derechos reservados.</p>
+    <div>
+      <a href="https://instagram.com/soynoelia.garcia" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+      <a href="https://linkedin.com/in/noeliapgarcia/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a href="https://substack.com/@noepgarcia" target="_blank" rel="noopener noreferrer">Substack</a>
+    </div>
+  </footer>
 
   <script>
     const WHATSAPP_NOELIA = '5492914327563';
+
     const enlacesWa = {
-      'btn-wa-agencia': 'Hola Noelia, vi la presentación de Nómade y quiero información para tener la revista en mi agencia.',
-      'btn-cta-agencia': 'Hola Noelia, me interesa contratar el Plan Mensual (USD 25/mes) de Revista Nómade para mi agencia.',
-      'btn-cta-anual': 'Hola Noelia, me interesa contratar el Plan Anual (USD 100/año) de Revista Nómade para mi agencia.',
-      'btn-wa-colab': 'Hola Noelia, vi la presentación de Nómade y me gustaría colaborar / pautar como operador.',
+      'btn-wa-agencia': 'Hola Noelia, vi el adelanto de Nómade y quiero anotar mi agencia para el lanzamiento.',
+      'btn-cta-agencia': 'Hola Noelia, me interesa anotar mi agencia en el Plan Mensual (USD 25/mes) de Revista Nómade.',
+      'btn-cta-anual': 'Hola Noelia, me interesa anotar mi agencia en el Plan Anual (USD 100/año) de Revista Nómade.',
+      'btn-wa-colab': 'Hola Noelia, vi el adelanto de Nómade y me gustaría colaborar como operador en la próxima edición.',
       'btn-cta-colab': 'Hola Noelia, quiero sumarme como Operador en el Plan Mensual (USD 25/mes) de Nómade.',
-      'btn-cta-partner': 'Hola Noelia, quiero contratar el Plan Anual para Operadores (USD 100/año) en Nómade.'
+      'btn-cta-partner': 'Hola Noelia, quiero sumarme como Operador en el Plan Anual (USD 100/año) de Nómade.'
     };
+
     Object.entries(enlacesWa).forEach(([id, texto]) => {
       const el = document.getElementById(id);
       if (el) el.href = `https://wa.me{WHATSAPP_NOELIA}?text=${encodeURIComponent(texto)}`;
     });
+
     document.querySelectorAll('.tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab').forEach((t) => t.classList.remove('activa'));
@@ -553,3 +670,4 @@ footer a:hover { text-decoration: underline; }
   </script>
 </body>
 </html>
+
