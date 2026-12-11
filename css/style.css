@@ -321,16 +321,6 @@ body {
 .contacto-linea { display: flex; flex-wrap: wrap; gap: 0.5cqw 1cqw; list-style: none; font-size: calc(var(--t-cuerpo) * 0.88); }
 .contacto-linea a { color: #fff; text-decoration: none; }
 
-/* ==========================================================================
-   VISTA RESPONSIVE EN CELULARES (Lectura vertical editorial < 768px)
-   ========================================================================== */
-@media (max-width: 768px) {
-  html, body {
-    height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
   /* Barra superior compacta */
   :is(.nav, .barra) {
     padding: 0.6rem 0.9rem;
