@@ -26,14 +26,14 @@ window.NOMADE_CONFIG = {
     sobreNosotros: '',
     telefono: '',
     whatsapp: '+54 9 291 432-7563',
-    email: 'noeliapaolagraciao@gmail.com',
+    email: 'noeliapgraciao@gmail.com',
     web: 'https://github.io',
     direccion: 'Bahía Blanca, Buenos Aires',
     horario: '',
     redes: [
-      { nombre: 'Instagram', url: 'https://instagram.com' },
-      { nombre: 'LinkedIn', url: 'https://linkedin.com' },
-      { nombre: 'Substack', url: 'https://substack.com' }
+      { nombre: 'Instagram', url: 'https://instagram.com/soynoelia.garcia' },
+      { nombre: 'LinkedIn', url: 'https://linkedin.com/in/noeliapgarcia/' },
+      { nombre: 'Substack', url: 'https://substack.com/@noepgarcia' }
     ]
   },
 
@@ -62,21 +62,21 @@ window.NOMADE_CONFIG = {
   ofertasOperadores: [
     {
       foto: 'img/destinos/card-rio.jpg',
-      pais: 'Brasil · OLA Mayorista · 08 Noches',
+      pais: 'Brasil · 08 Noches',
       titulo: 'Salvador de Bahía',
       texto: 'Aéreo confirmado desde Rosario + traslados + 8 noches con desayuno + asistencia al viajero.',
       fecha: '02 ENE 2027 · USD 619'
     },
     {
       foto: 'img/destinos/card-rio.jpg',
-      pais: 'Brasil · OLA Mayorista · 07 Noches',
+      pais: 'Brasil · 07 Noches',
       titulo: 'Camboriú',
       texto: 'Aéreo confirmado desde Buenos Aires + traslados + 7 noches en hotel 3★ con desayuno + asistencia.',
       fecha: '05 ENE 2027 · USD 799'
     },
     {
       foto: 'img/destinos/card-rio.jpg',
-      pais: 'Caribe · OLA Mayorista · All Inclusive',
+      pais: 'Caribe · All Inclusive',
       titulo: 'Cancún · Grand Oasis Palm 5★',
       texto: 'Aéreo confirmado desde Buenos Aires + traslados + 8 noches All Inclusive + asistencia al viajero.',
       fecha: '06 MAR 2027 · USD 1.202'
