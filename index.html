@@ -105,7 +105,6 @@
       border-color: var(--borde);
     }
     .btn--chico { padding: 9px 18px; font-size: 0.85rem; }
-
     .contenedor { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
     .hero {
       display: grid;
@@ -308,7 +307,7 @@
     }
     .tab.activa { background: var(--primario); color: #fff; }
 
-    /* Secciones */
+    /* Secciones y Planes */
     .seccion { padding: 64px 0; border-top: 1px solid var(--borde); }
     .seccion-cabecera { max-width: 640px; margin-bottom: 40px; }
     .seccion-cabecera h2 {
@@ -336,72 +335,75 @@
       display: block;
     }
     .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
-.card p { font-size: 0.92rem; color: var(--suave); }
-/* Planes y Tarifas */
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.plan-card {
-padding: 34px;
-border-radius: 24px;
-border: 1px solid var(--borde);
-background: var(--tarjeta);
-display: flex;
-flex-direction: column;
-gap: 16px;
-}
-.plan-card--destacado {
-background: var(--primario);
-color: #fff;
-border-color: transparent;
-box-shadow: 0 20px 44px rgba(27, 35, 73, 0.22);
-}
-.plan-etiqueta {
-font-size: 0.75rem;
-font-weight: 800;
-text-transform: uppercase;
-letter-spacing: 0.12em;
-color: var(--acento);
-}
-.plan-card--destacado .plan-etiqueta { color: var(--menta); }
-.plan-card h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-.plan-precio {
-display: flex;
-align-items: baseline;
-gap: 6px;
-margin: 4px 0;
-}
-.plan-precio strong { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.04em; }
-.plan-precio span { font-size: 0.9rem; color: var(--suave); font-weight: 600; }
-.plan-card--destacado .plan-precio span { color: rgba(255, 255, 255, 0.75); }
-.plan-desc { font-size: 0.94rem; color: var(--suave); }
-.plan-card--destacado .plan-desc { color: rgba(255, 255, 255, 0.82); }
-.plan-lista {
-list-style: none;
-display: grid;
-gap: 10px;
-font-size: 0.9rem;
-margin: 6px 0 12px;
-}
-.plan-lista li { display: flex; align-items: flex-start; gap: 8px; }
-.plan-card .btn { margin-top: auto; width: 100%; }
-.nota-cambio {
-margin-top: 20px;
-font-size: 0.84rem;
-color: var(--suave);
-}
-footer {
-border-top: 1px solid var(--borde);
-padding: 36px 24px;
-text-align: center;
-font-size: 0.88rem;
-color: var(--suave);
-}
-footer a { color: var(--primario); font-weight: 700; text-decoration: none; }
-footer a:hover { text-decoration: underline; }
-@media (max-width: 860px) {
-.hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-.topbar-link { display: none; }
-.hero { padding-top: 16px; }
-}
+    .card p { font-size: 0.92rem; color: var(--suave); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .plan-card {
+      padding: 34px;
+      border-radius: 24px;
+      border: 1px solid var(--borde);
+      background: var(--tarjeta);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .plan-card--destacado {
+      background: var(--primario);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 20px 44px rgba(27, 35, 73, 0.22);
+    }
+    .plan-etiqueta {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--acento);
+    }
+    .plan-card--destacado .plan-etiqueta { color: var(--menta); }
+    .plan-card h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .plan-precio {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 4px 0;
+    }
+    .plan-precio strong { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.04em; }
+    .plan-precio span { font-size: 0.9rem; color: var(--suave); font-weight: 600; }
+    .plan-card--destacado .plan-precio span { color: rgba(255, 255, 255, 0.75); }
+    .plan-desc { font-size: 0.94rem; color: var(--suave); }
+    .plan-card--destacado .plan-desc { color: rgba(255, 255, 255, 0.82); }
+    .plan-lista {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      margin: 6px 0 12px;
+    }
+    .plan-lista li { display: flex; align-items: flex-start; gap: 8px; }
+    .plan-card .btn { margin-top: auto; width: 100%; }
+
+    .nota-cambio {
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--suave);
+    }
+
+    footer {
+      border-top: 1px solid var(--borde);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--suave);
+    }
+    footer a { color: var(--primario); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .topbar-link { display: none; }
+      .hero { padding-top: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -428,8 +430,8 @@ footer a:hover { text-decoration: underline; }
         <h1>Tu agencia, en formato <em>revista interactiva</em>.</h1>
         <p>Fidelizá a tus pasajeros cada mes con 28 páginas de destinos, gastronomía y guías de viaje listas para compartir por WhatsApp, con tu logo, tus colores y consultas directas a tu chat.</p>
         <div class="hero-acciones">
-          <a id="btn-wa-agencia" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--primario">Anotar mi agencia</a>
-          <a id="btn-wa-colab" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Colaborar como operador</a>
+          <a id="btn-wa-agencia" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--primario">Anotar mi agencia</a>
+          <a id="btn-wa-colab" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Colaborar como operador</a>
           <a href="revista.html?demo=1&agencia=Tu+Agencia+de+Viajes" class="btn btn--secundario">Abrir revista demo →</a>
         </div>
       </div>
@@ -555,7 +557,6 @@ footer a:hover { text-decoration: underline; }
         </article>
       </div>
     </section>
-
     <!-- PLANES AGENCIAS MINORISTAS -->
     <section class="seccion" id="planes-agencias">
       <div class="seccion-cabecera">
@@ -575,7 +576,7 @@ footer a:hover { text-decoration: underline; }
             <li>✓ Hasta 3 salidas propias destacadas por edición</li>
             <li>✓ Consultas directas al WhatsApp de tu agencia</li>
           </ul>
-          <a id="btn-cta-agencia" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Anotarme en Plan Mensual →</a>
+          <a id="btn-cta-agencia" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--secundario">Anotarme en Plan Mensual →</a>
         </article>
 
         <article class="plan-card plan-card--destacado">
@@ -589,7 +590,7 @@ footer a:hover { text-decoration: underline; }
             <li>✓ Actualización prioritaria de tus salidas cada mes</li>
             <li>✓ Soporte directo y acceso anticipado a cada número</li>
           </ul>
-          <a id="btn-cta-anual" href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn--menta">Anotarme en Plan Anual →</a>
+          <a id="btn-cta-anual" href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn--menta">Anotarme en Plan Anual →</a>
         </article>
       </div>
     </section>
@@ -605,7 +606,7 @@ footer a:hover { text-decoration: underline; }
         <article class="plan-card">
           <span class="plan-etiqueta">Sin permanencia</span>
           <h3>Plan Mensual Operadores</h3>
-                    <div class="plan-precio"><strong>USD 25</strong><span>/ mes</span></div>
+          <div class="plan-precio"><strong>USD 25</strong><span>/ mes</span></div>
           <p class="plan-desc">Presencia institucional y comercial en la edición mensual de la revista.</p>
           <ul class="plan-lista">
             <li>✓ Isologotipo en la sección Operadores Aliados</li>
@@ -636,9 +637,9 @@ footer a:hover { text-decoration: underline; }
   <footer>
     <p style="margin-bottom: 8px;">© 2026 <strong>Nómade</strong> · Creada y editada por Noelia García. Todos los derechos reservados.</p>
     <div>
-      <a href="https://instagram.com/soynoelia.garcia" target="_blank" rel="noopener noreferrer">Instagram</a> ·
-      <a href="https://linkedin.com/in/noeliapgarcia/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-      <a href="https://substack.com/@noepgarcia" target="_blank" rel="noopener noreferrer">Substack</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
     </div>
   </footer>
 
@@ -668,6 +669,6 @@ footer a:hover { text-decoration: underline; }
       });
     });
   </script>
+
 </body>
 </html>
-
