@@ -569,3 +569,65 @@ html, body {
 :is(.pagina--oscura, .pagina--primaria, .pagina--degradado, .pagina--foto, .pagina--portada) .titulo em {
   color: var(--acento-sobre-oscuro, var(--color-secundario)) !important;
 }
+
+/* ==========================================================================
+   FIX DEFINITIVO DE VISIBILIDAD DEL FLIPBOOK EN COMPUTADORA Y CELULAR
+   ========================================================================== */
+.escenario {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 60px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.flipbook {
+  position: relative;
+  width: min(92vw, 1080px);
+  aspect-ratio: 1.414 / 1;
+  max-height: calc(100dvh - 96px);
+  perspective: 2200px;
+}
+
+.hoja {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hoja .pagina {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hoja .pagina--dorso {
+  transform: rotateY(180deg);
+}
+
+/* En celular (< 768px): 1 sola página centrada a pantalla completa */
+@media (max-width: 768px) {
+  .flipbook {
+    width: 92vw;
+    max-width: 420px;
+    height: calc(100dvh - 84px);
+    aspect-ratio: auto;
+  }
+  .hoja {
+    left: 0;
+    width: 100%;
+  }
+  .hoja .pagina--dorso {
+    transform: none;
+  }
+}
+
