@@ -619,19 +619,39 @@ html, body {
   transform: rotateY(180deg);
 }
 
-/* En celular (< 768px): 1 sola página centrada a pantalla completa */
+/* ==========================================================================
+   VISTA FLIPBOOK DE PÁGINA ÚNICA EN CELULARES (< 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
-  .libro {
-    width: 92vw;
-    max-width: 420px;
-    height: calc(100dvh - 84px);
-    aspect-ratio: auto;
+  .flipbook {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 92vw !important;
+    max-width: 420px !important;
+    height: calc(100dvh - 84px) !important;
+    aspect-ratio: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
   }
+
   .hoja {
-    left: 0;
-    width: 100%;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
   }
+
+  .hoja .pagina {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 1.5rem 1.25rem 2.4rem !important;
+    overflow-y: auto;
+  }
+
   .hoja .pagina--dorso {
-    transform: none;
+    transform: none !important;
   }
 }
