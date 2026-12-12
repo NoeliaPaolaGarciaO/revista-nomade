@@ -571,8 +571,13 @@ html, body {
 }
 
 /* ==========================================================================
-   FIX DEFINITIVO DE VISIBILIDAD DEL FLIPBOOK EN COMPUTADORA Y CELULAR
+   FIX DEFINITIVO DE VISIBILIDAD DEL LIBRO EN COMPUTADORA Y CELULAR
    ========================================================================== */
+.salto {
+  position: absolute;
+  left: -9999px;
+}
+
 .escenario {
   position: relative;
   width: 100%;
@@ -582,7 +587,7 @@ html, body {
   overflow: hidden;
 }
 
-.flipbook {
+.libro {
   position: relative;
   width: min(92vw, 1080px);
   aspect-ratio: 1.414 / 1;
@@ -616,7 +621,7 @@ html, body {
 
 /* En celular (< 768px): 1 sola página centrada a pantalla completa */
 @media (max-width: 768px) {
-  .flipbook {
+  .libro {
     width: 92vw;
     max-width: 420px;
     height: calc(100dvh - 84px);
@@ -630,4 +635,3 @@ html, body {
     transform: none;
   }
 }
-
