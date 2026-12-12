@@ -241,10 +241,11 @@ b.rel = 'noopener noreferrer';
 b.addEventListener('click', (e) => e.stopPropagation());
 });
 })();
+
 /* ───────── 2. MOTOR DEL FLIPBOOK 3D Y MÓVIL ───────── */
 (() => {
-const libro = $('.flipbook');
-if (!libro) return;
+  const libro = $('#libro') || $('.libro');
+  if (!libro) return;
 // Agrupa automáticamente las  de a pares dentro de 
 const sueltas = $$(':scope > .pagina', libro);
 if (sueltas.length) {
