@@ -224,13 +224,13 @@ const iniciales = (n) =>
   $$('[data-consultar]').forEach((b) => {
     const asunto = b.dataset.consultar || 'una propuesta de la revista';
     const msg = encodeURIComponent(`Hola! Te consulto desde la revista digital por: ${asunto}`);
-const waDestino = b.closest('#venta') ? agencia.whatsapp : (minorista.whatsapp || agencia.whatsapp || '');
-const dig = String(waDestino).replace(/\D/g, '');
-const href = dig
-? https://wa.me{dig}?text=${msg}
-: agencia.email
-? 'mailto:' + agencia.email + '?subject=' + encodeURIComponent(asunto) + '&body=' + msg
-: esUrl(agencia.web) ? agencia.web : redUrl;
+    const waDestino = b.closest('#venta') ? agencia.whatsapp : (minorista.whatsapp || agencia.whatsapp || '');
+    const dig = String(waDestino).replace(/\D/g, '');
+    const href = dig
+  ? `https://wa.me{dig}?text=${msg}`
+  : agencia.email
+  ? 'mailto:' + agencia.email + '?subject=' + encodeURIComponent(asunto) + '&body=' + msg
+  : esUrl(agencia.web) ? agencia.web : redUrl;
 if (!href) {
 b.hidden = true;
 return;
