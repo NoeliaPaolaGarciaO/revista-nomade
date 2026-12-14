@@ -76,9 +76,12 @@ html, body {
   color: var(--color-secundario);
 }
 
+.marca img,
 .marca-logo {
   width: 28px !important;
   height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
