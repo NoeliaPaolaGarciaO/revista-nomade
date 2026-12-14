@@ -974,3 +974,75 @@ html, body {
     display: none;
   }
 }
+/* ==========================================================================
+   FIX QA VISUAL · SIN SOMBREADO CENTRAL, SIN TRANSPARENCIAS Y CONTRATAPA LIMPIA
+   ========================================================================== */
+
+/* 1. Eliminar el sombreado oscuro apilado entre las páginas */
+.hoja {
+  box-shadow: none !important;
+  background: var(--color-papel);
+}
+.flipbook {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  border-radius: 16px;
+}
+
+/* 2. Ocultar hojas que no están activas para que nunca se transparenten textos */
+.hoja:not(.hoja--activa-izq):not(.hoja--activa-der) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 3. Página 5 (Explorá el mundo): asegurar foto de fondo oscura para que se lea el título blanco */
+#inspiracion-foto,
+.pagina--foto:not([style*="--foto"]) {
+  background:
+    linear-gradient(180deg, rgb(11 16 38 / 0.45), rgb(11 16 38 / 0.88)),
+    url('../img/destinos/card-rio.jpg') center / cover no-repeat !important;
+}
+
+/* 4. Contratapa: apilar bloques en vertical, agrandar logo NG y blanquear enlaces */
+.pagina--contratapa {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  gap: 1.6cqw !important;
+  padding: 3.8cqw 4.5cqw !important;
+}
+
+.contratapa-bloque {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.8cqw !important;
+}
+
+.contratapa-pie {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.1cqw !important;
+}
+
+.contratapa-autor {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.5cqw !important;
+}
+
+.contratapa-insignia--chica {
+  --tam-insignia: 8.5cqw !important;
+}
+
+.pagina--contratapa a,
+.pagina--contratapa .contacto a {
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+}
+
+.pagina--contratapa .redes a {
+  color: var(--color-secundario) !important;
+  text-decoration: none;
+}
+
