@@ -207,8 +207,11 @@ html, body {
 }
 
 /* Imágenes a sangre (cubre el 100% de la hoja A4) */
+.portada-foto,
 .pagina-img,
-.foto-llena {
+.foto-llena,
+.pagina--portada > img:first-child,
+.pagina--foto > img:first-child {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -227,8 +230,8 @@ html, body {
   pointer-events: none;
 }
 
-.pagina--foto > *:not(.pagina-img):not(.foto-llena),
-.pagina--portada > *:not(.pagina-img):not(.foto-llena) {
+.pagina--foto > *:not(.portada-foto):not(.pagina-img):not(.foto-llena),
+.pagina--portada > *:not(.portada-foto):not(.pagina-img):not(.foto-llena) {
   position: relative;
   z-index: 2;
 }
