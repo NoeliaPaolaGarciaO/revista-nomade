@@ -1004,11 +1004,13 @@ html, body {
     border-radius: 14px;
     padding: 5.5cqw 5cqw 7.5cqw;
     overflow-y: auto;
-}
-.hoja .pagina--dorso {
-transform: none;
-}
-.ayuda-teclado {
-display: none;
-}
+  }
+
+  .hoja .pagina--dorso {
+    transform: none;
+  }
+
+  .ayuda-teclado {
+    display: none;
+  }
 }
