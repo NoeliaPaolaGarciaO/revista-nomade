@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NÓMADE · css/style.css (Parte 1 de 2) — Variables, Layout y Flipbook 3D
+   NÓMADE · css/style.css (Parte 1 de 2) — Formato A4, Header, Flipbook y Tapa
    ========================================================================== */
 
 :root {
@@ -13,7 +13,6 @@
   --color-papel-alt: #f2efe9;
   --color-tinta: #161c36;
   --color-suave: #4a5170;
-  --color-borde: rgb(22 28 54 / 0.1);
   --texto-sobre-primario: #ffffff;
   --texto-sobre-secundario: #0b1026;
   --acento-sobre-oscuro: var(--color-secundario);
@@ -46,8 +45,8 @@ html, body {
   left: -9999px;
 }
 
-/* ── Barra de navegación superior ── */
-.nav {
+/* ── Barra Superior (Sin superposición de logo) ── */
+.barra {
   position: relative;
   z-index: 30;
   height: 58px;
@@ -59,21 +58,12 @@ html, body {
   color: #fff;
 }
 
-.nav-marca {
+.marca {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
   color: #fff;
-}
-
-.nav-marca-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-}
-
-.nav-marca-texto {
   font-family: var(--fuente-marca);
   font-size: 1.55rem;
   font-weight: 800;
@@ -81,17 +71,26 @@ html, body {
   text-transform: lowercase;
 }
 
-.nav-marca-texto::after {
+.marca::after {
   content: '.';
   color: var(--color-secundario);
 }
 
-.nav-acciones {
+.marca-logo {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.controles {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
+.pildora,
 .nav-ind,
 .nav-btn {
   padding: 0.42rem 0.9rem;
@@ -109,33 +108,40 @@ html, body {
   transition: transform 0.18s ease, background 0.18s ease;
 }
 
-.nav-btn:hover {
+.pildora:hover {
   transform: translateY(-1px);
   background: rgb(255 255 255 / 0.18);
 }
 
-.nav-btn--acento {
+.pildora--suave {
+  cursor: default;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.pildora--acento {
   background: var(--color-acento);
   border-color: transparent;
   color: var(--texto-sobre-secundario);
 }
 
-/* ── Escenario y Flipbook 3D ── */
+/* ── Escenario y Flipbook Proporción A4 Exacta ── */
 .escenario {
   position: relative;
   width: 100%;
   height: calc(100dvh - 58px);
   display: grid;
   place-items: center;
-  padding: 0.8rem 1.5rem 2.2rem;
+  padding: 0.75rem 1.5rem 2rem;
   overflow: hidden;
 }
 
+/* Dos hojas A4 verticales lado a lado = proporción total 1.414 : 1 */
 .flipbook {
   position: relative;
-  width: min(92vw, 1080px);
+  height: calc(100dvh - 96px);
+  max-height: 780px;
   aspect-ratio: 1.414 / 1;
-  max-height: calc(100dvh - 94px);
+  max-width: 94vw;
   perspective: 2400px;
 }
 
@@ -148,11 +154,15 @@ html, body {
   transform-origin: left center;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-  box-shadow: 0 22px 48px rgb(0 0 0 / 0.42);
-  border-radius: 0 16px 16px 0;
+  box-shadow: none !important;
 }
 
-/* ── Estructura interna de cada página ── */
+.hoja:not(.hoja--activa-izq):not(.hoja--activa-der) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ── Página A4 Vertical Individual ── */
 .pagina {
   position: absolute;
   inset: 0;
@@ -163,30 +173,31 @@ html, body {
   background: var(--color-papel);
   color: var(--color-tinta);
   container-type: inline-size;
-  --t-etiqueta: 1.85cqw;
-  --t-cuerpo: 2.65cqw;
-  --t-titulo: 6.2cqw;
-  --t-folio: 1.8cqw;
+  --t-etiqueta: 1.9cqw;
+  --t-cuerpo: 2.75cqw;
+  --t-titulo: 6.4cqw;
+  --t-folio: 1.85cqw;
   padding: 5.5cqw 5cqw 6.5cqw;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2.2cqw;
   overflow: hidden;
-  border-radius: 0 16px 16px 0;
+  border-radius: 0 14px 14px 0;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 0.35);
 }
 
 .pagina--dorso {
   transform: rotateY(180deg);
-  border-radius: 16px 0 0 16px;
+  border-radius: 14px 0 0 14px;
 }
 
 .pagina--arriba {
   justify-content: flex-start;
-  padding-top: 4.6cqw;
+  padding-top: 4.5cqw;
 }
 
-/* Variantes de fondo de página */
+/* Variantes de color y fotografías a sangre */
 .pagina--oscura {
   background: linear-gradient(160deg, #131a3a, var(--color-oscuro));
   color: #fff;
@@ -204,12 +215,37 @@ html, body {
   color: #fff;
 }
 
-.pagina--foto {
+.pagina--foto,
+.tapa {
   color: #fff;
-  background:
-    linear-gradient(180deg, rgb(11 16 38 / 0.35) 0%, rgb(11 16 38 / 0.25) 45%, rgb(11 16 38 / 0.92) 100%),
-    var(--foto) center / cover no-repeat;
+  background: var(--color-oscuro);
   justify-content: flex-end;
+}
+
+/* Foto a sangre ocupando el 100% de la página A4 sin superponer imágenes */
+.foto-llena {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 0 !important;
+}
+
+.pagina--foto::after,
+.tapa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(11 16 38 / 0.45) 0%, rgb(11 16 38 / 0.15) 45%, rgb(11 16 38 / 0.92) 100%);
+  pointer-events: none;
+}
+
+.pagina--foto > *:not(.foto-llena),
+.tapa > *:not(.foto-llena) {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Tipografía y etiquetas ── */
@@ -247,13 +283,8 @@ html, body {
   color: var(--color-acento-texto);
 }
 
-:is(.pagina--oscura, .pagina--primaria, .pagina--degradado, .pagina--foto, .pagina--portada) .titulo em {
+:is(.pagina--oscura, .pagina--primaria, .pagina--degradado, .pagina--foto, .tapa) .titulo em {
   color: var(--acento-sobre-oscuro);
-}
-
-.pagina--foto .titulo em,
-.pagina--portada .titulo em {
-  text-shadow: 0 2px 14px rgb(0 0 0 / 0.85);
 }
 
 .texto {
@@ -263,7 +294,7 @@ html, body {
 }
 
 :is(.pagina--oscura, .pagina--primaria, .pagina--degradado, .pagina--foto) .texto {
-  color: rgb(255 255 255 / 0.86);
+  color: rgb(255 255 255 / 0.88);
 }
 
 .folio {
@@ -273,7 +304,8 @@ html, body {
   font-size: var(--t-folio);
   font-weight: 700;
   letter-spacing: 0.14em;
-  opacity: 0.5;
+  opacity: 0.55;
+  z-index: 5;
 }
 
 .pagina--dorso .folio {
@@ -281,12 +313,11 @@ html, body {
   left: 4cqw;
 }
 
-/* Esquinas interactivas para pasar página */
 .esquina {
   position: absolute;
   bottom: 0;
-  width: 11cqw;
-  height: 11cqw;
+  width: 12cqw;
+  height: 12cqw;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -296,23 +327,19 @@ html, body {
 .esquina--der { right: 0; }
 .esquina--izq { left: 0; }
 
-/* ── Portada ── */
-.pagina--portada {
-  justify-content: space-between;
-  padding: 4.5cqw 4.8cqw 4cqw;
-  background:
-    linear-gradient(180deg, rgb(11 16 38 / 0.58) 0%, rgb(11 16 38 / 0.18) 45%, rgb(11 16 38 / 0.94) 100%),
-    var(--foto) center / cover no-repeat;
-  color: #fff;
+/* ── PORTADA (TAPA): Nómade + Titulares + Noelia García izq + Agencia der ── */
+.tapa {
+  justify-content: space-between !important;
+  padding: 4.5cqw 4.8cqw 4cqw !important;
 }
 
-.portada-cabecera {
+.tapa-cabecera {
   display: flex;
   flex-wrap: wrap;
   gap: 1cqw;
 }
 
-.portada-marca {
+.tapa-titulo {
   display: flex;
   align-items: center;
   gap: 1.6cqw;
@@ -325,18 +352,18 @@ html, body {
   text-transform: lowercase;
 }
 
-.portada-marca span::after {
+.tapa-titulo span::after {
   content: '.';
   color: var(--color-secundario);
 }
 
-.portada-marca-logo {
+.tapa-logo {
   width: 9.5cqw;
   height: 9.5cqw;
   border-radius: 50%;
 }
 
-.portada-titulares {
+.tapa-titulares {
   list-style: none;
   display: grid;
   gap: 1.4cqw;
@@ -344,7 +371,7 @@ html, body {
   margin-bottom: 2.2cqw;
 }
 
-.portada-titulares li {
+.tapa-titulares li {
   display: grid;
   grid-template-columns: 24cqw 1fr;
   align-items: center;
@@ -353,41 +380,41 @@ html, body {
   font-weight: 700;
 }
 
-.portada-pie {
+.tapa-pie {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1.5cqw;
   padding-top: 2cqw;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid rgb(255 255 255 / 0.25);
 }
 
-.portada-presenta {
+.tapa-firma {
   display: flex;
   align-items: center;
   gap: 1.4cqw;
 }
 
-.portada-presenta--derecha {
+.tapa-firma--derecha {
   text-align: right;
 }
 
-.portada-firma small {
+.tapa-firma small {
   display: block;
   font-size: 1.55cqw;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.78;
+  opacity: 0.8;
 }
 
-.portada-firma strong {
+.tapa-firma strong {
   font-size: 2.45cqw;
   font-weight: 700;
 }
 
-/* Insignias circulares (Logo NG y Logo Agencia Minorista) */
+/* Insignias circulares (Logo Noelia García y Logo Agencia Minorista) */
 .insignia {
-  --tam-insignia: 7.4cqw;
+  --tam-insignia: 7.6cqw;
   width: var(--tam-insignia);
   height: var(--tam-insignia);
   border-radius: 50%;
@@ -397,13 +424,8 @@ html, body {
   place-items: center;
   overflow: hidden;
   flex-shrink: 0;
-  border: 2px solid rgb(255 255 255 / 0.85);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.28);
-}
-
-[data-logo].insignia,
-[data-logo].insignia--oscura {
-  background: #ffffff;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
 }
 
 .insignia img {
@@ -418,8 +440,9 @@ html, body {
   font-size: calc(var(--tam-insignia) * 0.36);
   font-weight: 800;
 }
+
 /* ==========================================================================
-   NÓMADE · css/style.css (Parte 2 de 2) — Componentes, Operadores, Contratapa y Móvil
+   NÓMADE · css/style.css (Parte 2 de 2) — Índice, Destinos, Operadores, Contratapa y Móvil
    ========================================================================== */
 
 /* ── Índice y Listas ── */
@@ -434,12 +457,12 @@ html, body {
   grid-template-columns: 5cqw 1fr auto;
   align-items: center;
   gap: 1.2cqw;
-  padding: 1.2cqw 1.6cqw;
+  padding: 1.15cqw 1.5cqw;
   border-radius: 12px;
   background: var(--color-papel-alt);
   color: var(--color-tinta);
   text-decoration: none;
-  font-size: 2.45cqw;
+  font-size: 2.4cqw;
   font-weight: 700;
   transition: transform 0.15s ease, background 0.15s ease;
 }
@@ -456,18 +479,18 @@ html, body {
 
 .indice em {
   font-style: normal;
-  font-size: 1.9cqw;
+  font-size: 1.85cqw;
   color: var(--color-suave);
 }
 
-/* Destinos y Ficha técnica */
+/* Ficha técnica y listas numeradas */
 .ficha {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.4cqw;
   padding: 1.8cqw;
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.14);
   backdrop-filter: blur(8px);
 }
 
@@ -475,7 +498,7 @@ html, body {
   font-size: 1.65cqw;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .ficha dd {
@@ -670,7 +693,7 @@ html, body {
   color: var(--color-tinta);
 }
 
-/* ── Tarjetas de Ofertas y Salidas ── */
+/* ── Tarjetas de Destinos, Ofertas y Salidas ── */
 .tarjetas {
   list-style: none;
   display: grid;
@@ -759,7 +782,6 @@ html, body {
   white-space: nowrap;
 }
 
-/* Compactar página 25 (#ofertas-operadores) para que entren 3 ofertas completas */
 #ofertas-operadores {
   padding-top: 3.8cqw;
   padding-bottom: 3.5cqw;
@@ -779,48 +801,54 @@ html, body {
   min-height: 8.2cqw;
 }
 
-/* ── Contratapa ── */
-.pagina--contratapa {
-  justify-content: space-between;
-  padding: 4cqw 4.5cqw;
+/* ── CONTRATAPA (Ordenada en vertical, enlaces blancos y logo NG grande) ── */
+.contratapa {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  gap: 1.5cqw !important;
+  padding: 3.8cqw 4.5cqw !important;
 }
 
-.contratapa-bloque {
+.contratapa-superior {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.contratapa-agencia {
   display: flex;
   align-items: center;
-  gap: 2cqw;
+  gap: 1.8cqw;
 }
 
-.contratapa-insignia {
-  --tam-insignia: 11cqw;
-}
-
-.contratapa-insignia--chica {
-  --tam-insignia: 7.2cqw;
-}
-
-.contratapa-titulo {
+.contratapa-agencia h2 {
   font-family: var(--fuente-marca);
-  font-size: 4.6cqw;
+  font-size: 4.4cqw;
   line-height: 1.05;
 }
 
-.contratapa-lema {
-  font-size: 2.2cqw;
-  opacity: 0.82;
-  margin-top: 0.3cqw;
+.contratapa-agencia .texto {
+  font-size: 2.1cqw;
+  margin-top: 0.25cqw;
+}
+
+.insignia--grande {
+  --tam-insignia: 10.5cqw;
 }
 
 .contacto {
   list-style: none;
   display: grid;
-  gap: 0.8cqw;
+  gap: 0.75cqw;
   font-size: 2.15cqw;
 }
 
 .contacto li {
   display: flex;
-  gap: 1cqw;
+  align-items: center;
+  gap: 1.2cqw;
 }
 
 .contacto-etiqueta {
@@ -829,94 +857,106 @@ html, body {
   min-width: 14cqw;
 }
 
+.contratapa a,
 .contacto a {
-  color: #fff;
-  text-decoration: none;
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
 }
 
 .venta {
-  padding: 2cqw;
+  padding: 1.8cqw;
   border-radius: 14px;
   background: rgb(255 255 255 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.15);
+  border: 1px solid rgb(255 255 255 / 0.16);
 }
 
 .venta h3 {
-  font-size: 2.6cqw;
-  margin-bottom: 0.4cqw;
+  font-size: 2.5cqw;
+  margin-bottom: 0.35cqw;
 }
 
 .venta > p {
-  font-size: 2cqw;
-  opacity: 0.82;
-  margin-bottom: 1.2cqw;
+  font-size: 1.95cqw;
+  opacity: 0.85;
+  margin-bottom: 1.1cqw;
 }
 
 .planes {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.2cqw;
+  gap: 1.1cqw;
 }
 
 .plan {
-  padding: 1.4cqw;
+  padding: 1.3cqw;
   border-radius: 12px;
-  background: rgb(11 16 38 / 0.55);
+  background: rgb(11 16 38 / 0.58);
   display: flex;
   flex-direction: column;
-  gap: 0.5cqw;
+  gap: 0.45cqw;
 }
 
 .plan strong {
-  font-size: 2.15cqw;
+  font-size: 2.1cqw;
   color: var(--color-secundario);
 }
 
 .plan span {
-  font-size: 1.85cqw;
-  opacity: 0.85;
-  line-height: 1.35;
+  font-size: 1.8cqw;
+  opacity: 0.88;
+  line-height: 1.32;
 }
 
 .plan b {
-  font-size: 2.35cqw;
-  margin-top: 0.2cqw;
+  font-size: 2.3cqw;
 }
 
 .plan .boton {
   margin-top: auto;
   background: var(--color-secundario);
-  color: #0b1026;
+  color: #0b1026 !important;
+  text-decoration: none;
 }
 
-.contratapa-pie {
-  padding-top: 1.5cqw;
-  border-top: 1px solid rgb(255 255 255 / 0.16);
+.contratapa-inferior {
+  padding-top: 1.4cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
 }
 
-.contratapa-autor {
+.contratapa-marca {
   display: flex;
   align-items: center;
-  gap: 1.4cqw;
-  margin-bottom: 1cqw;
+  gap: 1.5cqw;
 }
 
-.contratapa-autor strong {
-  font-size: 2.4cqw;
+.contratapa-marca .insignia {
+  --tam-insignia: 8cqw;
+}
+
+.contratapa-marca strong {
+  font-size: 2.45cqw;
 }
 
 .redes {
   display: flex;
   gap: 1.5cqw;
-  margin-top: 1cqw;
   font-size: 2cqw;
 }
 
 .redes a {
-  color: var(--color-secundario);
+  color: var(--color-secundario) !important;
   font-weight: 700;
   text-decoration: none;
+}
+
+.pie-legal {
+  font-size: 1.75cqw;
+  opacity: 0.72;
 }
 
 .ayuda-teclado {
@@ -930,15 +970,15 @@ html, body {
 }
 
 /* ==========================================================================
-   VISTA FLIPBOOK DE PÁGINA ÚNICA EN CELULARES (< 768px)
+   VISTA FLIPBOOK A4 DE PÁGINA ÚNICA EN CELULARES (< 768px)
    ========================================================================== */
 @media (max-width: 768px) {
-  .nav {
+  .barra {
     padding: 0 0.9rem;
     height: 52px;
   }
-  .nav-marca-texto { font-size: 1.35rem; }
-  .nav-ind, .nav-btn { padding: 0.36rem 0.72rem; font-size: 0.6rem; }
+  .marca { font-size: 1.35rem; }
+  .pildora { padding: 0.36rem 0.72rem; font-size: 0.6rem; }
 
   .escenario {
     height: calc(100dvh - 52px);
@@ -956,93 +996,19 @@ html, body {
   .hoja {
     left: 0;
     width: 100%;
-    border-radius: 16px;
+    border-radius: 14px;
   }
 
   .pagina,
   .pagina--dorso {
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 5.5cqw 5cqw 7.5cqw;
     overflow-y: auto;
-  }
-
-  .hoja .pagina--dorso {
-    transform: none;
-  }
-
-  .ayuda-teclado {
-    display: none;
-  }
 }
-/* ==========================================================================
-   FIX QA VISUAL · SIN SOMBREADO CENTRAL, SIN TRANSPARENCIAS Y CONTRATAPA LIMPIA
-   ========================================================================== */
-
-/* 1. Eliminar el sombreado oscuro apilado entre las páginas */
-.hoja {
-  box-shadow: none !important;
-  background: var(--color-papel);
+.hoja .pagina--dorso {
+transform: none;
 }
-.flipbook {
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
-  border-radius: 16px;
+.ayuda-teclado {
+display: none;
 }
-
-/* 2. Ocultar hojas que no están activas para que nunca se transparenten textos */
-.hoja:not(.hoja--activa-izq):not(.hoja--activa-der) {
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
-
-/* 3. Página 5 (Explorá el mundo): asegurar foto de fondo oscura para que se lea el título blanco */
-#inspiracion-foto,
-.pagina--foto:not([style*="--foto"]) {
-  background:
-    linear-gradient(180deg, rgb(11 16 38 / 0.45), rgb(11 16 38 / 0.88)),
-    url('../img/destinos/card-rio.jpg') center / cover no-repeat !important;
-}
-
-/* 4. Contratapa: apilar bloques en vertical, agrandar logo NG y blanquear enlaces */
-.pagina--contratapa {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  align-items: stretch !important;
-  gap: 1.6cqw !important;
-  padding: 3.8cqw 4.5cqw !important;
-}
-
-.contratapa-bloque {
-  display: flex !important;
-  align-items: center !important;
-  gap: 1.8cqw !important;
-}
-
-.contratapa-pie {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 1.1cqw !important;
-}
-
-.contratapa-autor {
-  display: flex !important;
-  align-items: center !important;
-  gap: 1.5cqw !important;
-}
-
-.contratapa-insignia--chica {
-  --tam-insignia: 8.5cqw !important;
-}
-
-.pagina--contratapa a,
-.pagina--contratapa .contacto a {
-  color: #ffffff !important;
-  text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.35);
-}
-
-.pagina--contratapa .redes a {
-  color: var(--color-secundario) !important;
-  text-decoration: none;
-}
-
