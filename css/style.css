@@ -206,12 +206,9 @@ html, body {
   justify-content: flex-end;
 }
 
-/* Imágenes a sangre (cubre el 100% de la hoja A4) */
 .portada-foto,
 .pagina-img,
-.foto-llena,
-.pagina--portada > img:first-child,
-.pagina--foto > img:first-child {
+.foto-llena {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -298,12 +295,26 @@ html, body {
   text-transform: lowercase;
 }
 .portada-marca-logo,
-.portada-marca img { width: 9.5cqw !important; height: 9.5cqw !important; border-radius: 50%; }
+.portada-marca img {
+  position: static !important;
+  width: 9cqw !important;
+  height: 9cqw !important;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 
 .portada-titulares { list-style: none; display: grid; gap: 1.4cqw; margin-top: auto; margin-bottom: 2.2cqw; }
 .portada-titulares li { display: grid; grid-template-columns: 24cqw 1fr; align-items: center; gap: 1.6cqw; font-size: 2.8cqw; font-weight: 700; }
 
-.portada-pie { display: flex; justify-content: space-between; align-items: center; gap: 1.5cqw; padding-top: 2cqw; border-top: 1px solid rgb(255 255 255 / 0.25); }
+.portada-pie {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 1.5cqw;
+  padding-top: 2cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
 .portada-presenta { display: flex; align-items: center; gap: 1.4cqw; }
 .portada-presenta--derecha { text-align: right; }
 .portada-firma small { display: block; font-size: 1.55cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
