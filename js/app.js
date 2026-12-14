@@ -293,9 +293,12 @@ const iniciales = (n) =>
         const idxDorso = iHoja * 2 + 1;
         const frente = $('.pagina--frente', hoja);
         const dorso = $('.pagina--dorso', hoja);
+        const esActiva = idxFrente === actual || idxDorso === actual;
 
+        hoja.classList.toggle('hoja--activa-der', esActiva);
+        hoja.classList.remove('hoja--activa-izq');
         hoja.style.transform = 'none';
-        hoja.style.zIndex = (idxFrente === actual || idxDorso === actual) ? '10' : '1';
+        hoja.style.zIndex = esActiva ? '10' : '1';
 
         if (frente) {
           frente.style.display = idxFrente === actual ? 'flex' : 'none';
@@ -321,9 +324,14 @@ const iniciales = (n) =>
       if (dorso) dorso.style.display = '';
 
       const volteada = i < hojaActual;
+      const esIzqVisible = i === hojaActual - 1;
+      const esDerVisible = i === hojaActual;
+
       hoja.classList.toggle('volteada', volteada);
+      hoja.classList.toggle('hoja--activa-izq', esIzqVisible);
+      hoja.classList.toggle('hoja--activa-der', esDerVisible);
       hoja.style.transform = volteada ? 'rotateY(-180deg)' : 'rotateY(0deg)';
-      hoja.style.zIndex = volteada ? String(i + 1) : String(hojas.length - i + 10);
+      hoja.style.zIndex = (esIzqVisible || esDerVisible) ? '20' : '1';
     });
 
     if (ind) {
