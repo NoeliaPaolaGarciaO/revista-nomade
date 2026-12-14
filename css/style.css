@@ -732,3 +732,258 @@ html, body {
   .hoja .pagina--dorso { transform: none; }
   .ayuda-teclado { display: none; }
 }
+
+/* ==========================================================================
+   FIX DEFINITIVO DE CLASES REALES DE REVISTA.HTML (nav, nav-marca, portada)
+   ========================================================================== */
+
+/* 1. Barra superior real (.nav, .nav-marca, .nav-marca-icono) */
+.nav {
+  position: relative;
+  z-index: 30;
+  height: 58px;
+  padding: 0 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #fff;
+}
+
+.nav-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.nav-marca-icono,
+.nav-marca img {
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.nav-marca-texto {
+  font-family: var(--fuente-marca);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+
+.nav-marca-texto::after {
+  content: '.';
+  color: var(--color-secundario);
+}
+
+.nav-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-ind,
+.nav-btn {
+  padding: 0.42rem 0.9rem;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+.nav-btn--acento {
+  background: var(--color-acento);
+  border-color: transparent;
+  color: var(--texto-sobre-secundario);
+}
+
+/* 2. Portada real (.pagina--portada, .portada-marca, .portada-pie, etc.) */
+.pagina--portada {
+  justify-content: space-between !important;
+  padding: 4.5cqw 4.8cqw 4cqw !important;
+  color: #fff;
+  background: var(--color-oscuro);
+}
+
+.pagina--portada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(11 16 38 / 0.45) 0%, rgb(11 16 38 / 0.15) 45%, rgb(11 16 38 / 0.92) 100%);
+  pointer-events: none;
+}
+
+.pagina--portada > *:not(.foto-llena) {
+  position: relative;
+  z-index: 2;
+}
+
+.portada-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1cqw;
+}
+
+.portada-marca {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  margin-top: 1.8cqw;
+  font-family: var(--fuente-marca);
+  font-size: 13.5cqw;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: lowercase;
+}
+
+.portada-marca span::after {
+  content: '.';
+  color: var(--color-secundario);
+}
+
+.portada-marca-logo,
+.portada-marca img {
+  width: 9.5cqw !important;
+  height: 9.5cqw !important;
+  border-radius: 50%;
+}
+
+.portada-titulares {
+  list-style: none;
+  display: grid;
+  gap: 1.4cqw;
+  margin-top: auto;
+  margin-bottom: 2.2cqw;
+}
+
+.portada-titulares li {
+  display: grid;
+  grid-template-columns: 24cqw 1fr;
+  align-items: center;
+  gap: 1.6cqw;
+  font-size: 2.8cqw;
+  font-weight: 700;
+}
+
+.portada-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5cqw;
+  padding-top: 2cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.portada-presenta {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+
+.portada-presenta--derecha {
+  text-align: right;
+}
+
+.portada-firma small {
+  display: block;
+  font-size: 1.55cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.portada-firma strong {
+  font-size: 2.45cqw;
+  font-weight: 700;
+}
+
+.portada-insignia {
+  --tam-insignia: 7.6cqw;
+}
+
+/* 3. Contratapa real (.contratapa-bloque, .contratapa-pie, .contratapa-autor) */
+.pagina--contratapa {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  gap: 1.5cqw !important;
+  padding: 3.8cqw 4.5cqw !important;
+}
+
+.contratapa-bloque {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+}
+
+.contratapa-titulo {
+  font-family: var(--fuente-marca);
+  font-size: 4.4cqw;
+  line-height: 1.05;
+}
+
+.contratapa-lema {
+  font-size: 2.1cqw;
+  margin-top: 0.25cqw;
+  opacity: 0.85;
+}
+
+.contratapa-insignia {
+  --tam-insignia: 10.5cqw;
+}
+
+.contratapa-insignia--chica {
+  --tam-insignia: 8.2cqw;
+}
+
+.contratapa-pie {
+  padding-top: 1.4cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+}
+
+.contratapa-autor {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+
+.contratapa-autor strong {
+  font-size: 2.45cqw;
+}
+
+.pagina--contratapa a {
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+}
+
+.pagina--contratapa .redes a {
+  color: var(--color-secundario) !important;
+  text-decoration: none;
+}
+
+/* 4. Ajuste móvil (< 768px) para .nav y .pagina--portada */
+@media (max-width: 768px) {
+  .nav { padding: 0 0.9rem; height: 52px; }
+  .nav-marca-texto { font-size: 1.35rem; }
+  .nav-ind, .nav-btn { padding: 0.36rem 0.72rem; font-size: 0.6rem; }
+}
