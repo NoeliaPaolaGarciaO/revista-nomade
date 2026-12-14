@@ -317,9 +317,11 @@ const iniciales = (n) =>
     }
 
     const hojaActual = Math.ceil(actual / 2);
+    libro.classList.toggle('en-tapa', actual === 0);
+    libro.classList.toggle('en-contratapa', actual >= totalPaginas - 1);
     hojas.forEach((hoja, i) => {
-      const frente = $('.pagina--frente', hoja);
-      const dorso = $('.pagina--dorso', hoja);
+    const frente = $('.pagina--frente', hoja);
+    const dorso = $('.pagina--dorso', hoja);
       if (frente) frente.style.display = '';
       if (dorso) dorso.style.display = '';
 
