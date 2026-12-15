@@ -1,5 +1,5 @@
 // =============================================
-// NÓMADE · js/app.js — Motor editorial, flipbook 3D y navegación móvil
+// NÓMADE · js/app.js (Parte 1 de 2) — Marca, Contenidos y Enlaces WhatsApp
 // =============================================
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -123,7 +123,7 @@ const iniciales = (n) =>
     redes.hidden = !redes.children.length;
   }
 
-  // Renderizado de tarjetas
+  // Renderizado de tarjetas (Operadores, Salidas, Viajeros)
   const tarjeta = ({ foto, pais, titulo: t, texto, fecha, consulta, cita }) => {
     const min = h('div', 'tarjeta-foto');
     if (foto) min.append(Object.assign(h('img', 'tarjeta-img'), { alt: t, src: foto }));
@@ -153,7 +153,7 @@ const iniciales = (n) =>
   if (grillaOp) {
     if (!operadores.length) {
       grillaOp.replaceWith(Object.assign(h('div', 'aviso'), {
-        innerHTML: '<strong>Espacio reservado para operadores mayoristas y aliados.</strong><br>¿Querés que tu marca llegue a agencias minoristas y viajeros de todo el país? Contactanos en la contratapa.'
+        innerHTML: '<strong>Espacio reservado para operadores mayoristas y aliados.</strong><p>¿Querés que tu marca llegue a agencias minoristas y viajeros de todo el país? Contactanos en la contratapa.</p>'
       }));
     } else {
       operadores.forEach((op) => {
@@ -172,14 +172,14 @@ const iniciales = (n) =>
         grillaOp.append(li);
       });
     }
-  }
-  // Ofertas de operadores
+
+      // Ofertas de operadores
   const ofertasOp = (cfg.ofertasOperadores ?? []).filter((o) => o?.titulo).slice(0, 3);
   const listaOfertasOp = $('#ofertas-operadores-lista');
   if (listaOfertasOp) {
     if (!ofertasOp.length) {
       listaOfertasOp.replaceWith(Object.assign(h('div', 'aviso'), {
-        innerHTML: '<strong>Espacio para salidas destacadas de operadores.</strong><br>Publicá tus paquetes grupales y promociones con consulta directa al WhatsApp de cada agencia.'
+        innerHTML: '<strong>Espacio para salidas destacadas de operadores.</strong><p>Publicá tus paquetes grupales y promociones con consulta directa al WhatsApp de cada agencia.</p>'
       }));
     } else {
       ofertasOp.forEach((o) =>
@@ -241,20 +241,23 @@ const iniciales = (n) =>
   });
 })();
 
-/* ───────── 2. MOTOR DEL FLIPBOOK 3D Y MÓVIL ───────── */
+/* ───────── 2. MOTOR DEL FLIPBOOK 3D Y MÓVIL (Compatible con Style Original) ───────── */
 (() => {
   const libro = $('#flipbook') || $('.flipbook');
   if (!libro) return;
 
-  // Agrupa automáticamente las <section class="pagina"> de a pares dentro de <div class="hoja">
+  // Agrupa las <section class="pagina"> de a pares dentro de <div class="hoja"> con lomo
   const sueltas = $$(':scope > .pagina', libro);
   if (sueltas.length) {
     for (let i = 0; i < sueltas.length; i += 2) {
       const hoja = h('div', 'hoja');
       sueltas[i].classList.add('pagina--frente');
+      if (!$('.lomo', sueltas[i])) sueltas[i].append(h('div', 'lomo'));
       hoja.append(sueltas[i]);
+
       if (sueltas[i + 1]) {
         sueltas[i + 1].classList.add('pagina--dorso');
+        if (!$('.lomo', sueltas[i + 1])) sueltas[i + 1].append(h('div', 'lomo'));
         hoja.append(sueltas[i + 1]);
       }
       libro.append(hoja);
@@ -270,23 +273,25 @@ const iniciales = (n) =>
   let actual = 0;
   const esMovil = () => window.innerWidth <= 768;
 
-  // Folios y esquinas
+  // Crear esquinas dobladas interactivas (.esquina--sig y .esquina--ant)
   paginas.forEach((p, idx) => {
-    if (idx > 0 && idx < totalPaginas - 1 && !$('.folio', p)) {
-      p.append(h('span', 'folio', String(idx + 1).padStart(2, '0')));
-    }
-    const esPar = idx % 2 === 1;
-    const esq = h('button', `esquina ${esPar ? 'esquina--izq' : 'esquina--der'}`);
+    const esDorso = idx % 2 === 1;
+    const esq = h('button', `esquina ${esDorso ? 'esquina--ant' : 'esquina--sig'}`);
     esq.type = 'button';
-    esq.setAttribute('aria-label', esPar ? 'Página anterior' : 'Página siguiente');
+    esq.setAttribute('aria-label', esDorso ? 'Página anterior' : 'Página siguiente');
+    if (idx === 0 && esDorso) esq.disabled = true;
+    if (idx === totalPaginas - 1 && !esDorso) esq.disabled = true;
     esq.addEventListener('click', (e) => {
       e.stopPropagation();
-      esPar ? retroceder() : avanzar();
+      esDorso ? retroceder() : avanzar();
     });
     p.append(esq);
   });
 
   function render() {
+    libro.classList.add('listo');
+    libro.dataset.estado = actual === 0 ? 'portada' : actual >= totalPaginas - 1 ? 'contratapa' : 'abierto';
+
     if (esMovil()) {
       hojas.forEach((hoja, iHoja) => {
         const idxFrente = iHoja * 2;
@@ -295,8 +300,6 @@ const iniciales = (n) =>
         const dorso = $('.pagina--dorso', hoja);
         const esActiva = idxFrente === actual || idxDorso === actual;
 
-        hoja.classList.toggle('hoja--activa-der', esActiva);
-        hoja.classList.remove('hoja--activa-izq');
         hoja.style.transform = 'none';
         hoja.style.zIndex = esActiva ? '10' : '1';
 
@@ -311,29 +314,22 @@ const iniciales = (n) =>
       });
 
       if (ind) {
-        ind.textContent = actual === 0 ? 'Tapa' : `${actual + 1} / ${totalPaginas}`;
+        ind.textContent = actual === 0 ? 'Tapa' : actual >= totalPaginas - 1 ? 'Contratapa' : `${actual + 1} / ${totalPaginas}`;
       }
       return;
     }
 
     const hojaActual = Math.ceil(actual / 2);
-    libro.classList.toggle('en-tapa', actual === 0);
-    libro.classList.toggle('en-contratapa', actual >= totalPaginas - 1);
     hojas.forEach((hoja, i) => {
-    const frente = $('.pagina--frente', hoja);
-    const dorso = $('.pagina--dorso', hoja);
+      const frente = $('.pagina--frente', hoja);
+      const dorso = $('.pagina--dorso', hoja);
       if (frente) frente.style.display = '';
       if (dorso) dorso.style.display = '';
 
       const volteada = i < hojaActual;
-      const esIzqVisible = i === hojaActual - 1;
-      const esDerVisible = i === hojaActual;
-
       hoja.classList.toggle('volteada', volteada);
-      hoja.classList.toggle('hoja--activa-izq', esIzqVisible);
-      hoja.classList.toggle('hoja--activa-der', esDerVisible);
       hoja.style.transform = volteada ? 'rotateY(-180deg)' : 'rotateY(0deg)';
-      hoja.style.zIndex = (esIzqVisible || esDerVisible) ? '20' : '1';
+      hoja.style.zIndex = volteada ? String(i + 1) : String(hojas.length - i + 10);
     });
 
     if (ind) {
@@ -411,17 +407,28 @@ const iniciales = (n) =>
   }
   render();
 
-  /* ───────── 3. CHECKLIST INTERACTIVO + COMPARTIR + PWA ───────── */
+  /* ───────── 3. CHECKLIST CON CONTADOR + COMPARTIR + PWA ───────── */
   const CLAVE_CHECK = 'nomade_checklist_v1';
   const guardados = JSON.parse(localStorage.getItem(CLAVE_CHECK) || '{}');
-  $$('.lista-check input[type="checkbox"]').forEach((chk, i) => {
+  const checks = $$('.checklist input[type="checkbox"], .lista-check input[type="checkbox"]');
+  const progEl = $('.checklist-progreso');
+
+  const actualizarProgreso = () => {
+    if (!progEl || !checks.length) return;
+    const marcados = checks.filter((c) => c.checked).length;
+    progEl.textContent = `${marcados} de ${checks.length} listos`;
+  };
+
+  checks.forEach((chk, i) => {
     const key = chk.id || `item_${i}`;
     if (guardados[key]) chk.checked = true;
     chk.addEventListener('change', () => {
       guardados[key] = chk.checked;
       localStorage.setItem(CLAVE_CHECK, JSON.stringify(guardados));
+      actualizarProgreso();
     });
   });
+  actualizarProgreso();
 
   // Botón Compartir
   const btnCompartir = $('#btn-compartir') || $('[data-compartir]');
@@ -439,31 +446,30 @@ const iniciales = (n) =>
           await navigator.clipboard.writeText(location.href);
           const orig = btnCompartir.textContent;
           btnCompartir.textContent = '¡Link copiado!';
-          setTimeout(() => { btnCompartir.textContent = orig; }, 2000);
-        } catch {}
-      }
-    });
-  }
-
-  // Botón Instalar App (PWA)
-  let eventoInstall = null;
-  const btnInstalar = $('#btn-instalar') || $('[data-instalar]');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    eventoInstall = e;
-    if (btnInstalar) btnInstalar.hidden = false;
-  });
-  if (btnInstalar) {
-    btnInstalar.addEventListener('click', async () => {
-      if (!eventoInstall) return;
-      eventoInstall.prompt();
-      await eventoInstall.userChoice;
-      eventoInstall = null;
-    });
-  }
-
-  // Registro de Service Worker
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+setTimeout(() => { btnCompartir.textContent = orig; }, 2000);
+} catch {}
+}
+});
+}
+// Botón Instalar App (PWA)
+let eventoInstall = null;
+const btnInstalar = $('#btn-instalar') || $('[data-instalar]');
+window.addEventListener('beforeinstallprompt', (e) => {
+e.preventDefault();
+eventoInstall = e;
+if (btnInstalar) btnInstalar.hidden = false;
+});
+if (btnInstalar) {
+btnInstalar.addEventListener('click', async () => {
+if (!eventoInstall) return;
+eventoInstall.prompt();
+await eventoInstall.userChoice;
+eventoInstall = null;
+});
+}
+// Registro de Service Worker
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 })();
+  }
