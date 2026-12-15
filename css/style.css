@@ -350,33 +350,75 @@ aspect-ratio: auto; transform: none; --dx: 0%;
 .ayuda-teclado { display: none; }
 }
 
-/* Mantener todas las esquinas ancladas a la base de cada hoja */
-.pagina > .esquina {
-  position: absolute !important;
-  bottom: 0 !important;
-  top: auto !important;
-}
-.flipbook[data-estado="portada"] .hoja:not(:first-child) .esquina {
-  display: none !important;
-}
 /* ==========================================================================
-   AJUSTES PUNTUALES · ESQUINAS SOBRE FOTOS Y MARGEN SUPERIOR EN CONTRATAPA
+   AJUSTES FINALES · TAPA AIREADA, CONTRATAPA COMPLETA Y SIN ESQUINAS SUELTAS
    ========================================================================== */
 
-/* 1. Evitar que la esquina de retroceso suba encima de las fotos en págs. 08, 10 y 12 */
-.pagina--foto > .esquina,
-.pagina--portada > .esquina {
+/* 1. Ocultar cualquier esquina de páginas volteadas o no visibles */
+.hoja:not(.volteada) .pagina--dorso .esquina,
+.hoja.volteada .pagina--frente .esquina,
+.flipbook[data-estado="portada"] .hoja:not(:first-of-type) .esquina,
+.flipbook[data-estado="contratapa"] .hoja:not(:last-of-type) .esquina {
+  display: none !important;
+}
+
+.pagina > .esquina {
   position: absolute !important;
   bottom: 0 !important;
   top: auto !important;
   z-index: 1000 !important;
 }
 
-/* 2. Bajar el logo superior (TA) en la Contratapa para darle aire */
-.pagina--contratapa {
-  padding-top: 6.2cqw !important;
-  justify-content: space-between !important;
+/* 2. Tapa: bajar los titulares para lucir la foto de Estambul sin cortar el pie */
+.pagina--portada {
+  justify-content: flex-start !important;
+  padding: 3.6cqw 4.2cqw 3.2cqw !important;
+  gap: 0.9cqw !important;
 }
-.pagina--contratapa .contratapa-bloque {
-  margin-top: 1cqw;
+.portada-marca {
+  margin: 0.4cqw 0 0 !important;
+}
+.portada-titulares {
+  margin-top: auto !important;
+  margin-bottom: 1.1cqw !important;
+  gap: 0.75cqw !important;
+}
+.portada-firma {
+  padding-top: 1cqw !important;
+}
+
+/* 3. Contratapa: equilibrio perfecto para que entre Substack y el pie legal completo */
+.pagina--contratapa {
+  justify-content: center !important;
+  padding: 3.6cqw 4.2cqw 3.2cqw !important;
+  gap: 0.85cqw !important;
+}
+.contratapa-bloque {
+  gap: 0.45cqw !important;
+}
+.contratapa-insignia {
+  --tam-insignia: 7.4cqw !important;
+  margin-bottom: 0.2cqw !important;
+}
+.contacto {
+  margin-top: 0.6cqw !important;
+  gap: 0.7cqw !important;
+}
+.contacto li {
+  padding: 0.8cqw 1.1cqw !important;
+}
+.contratapa-editorial {
+  margin-top: 0.4cqw !important;
+  padding: 0.85cqw 1.1cqw !important;
+}
+.redes {
+  margin-top: 0.6cqw !important;
+  gap: 0.6cqw !important;
+}
+.redes a {
+  padding: 0.5cqw 1.2cqw !important;
+  font-size: calc(var(--t-cuerpo) * 0.9) !important;
+}
+.credito {
+  margin-top: 0.6cqw !important;
 }
