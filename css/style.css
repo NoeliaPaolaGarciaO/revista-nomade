@@ -349,3 +349,34 @@ aspect-ratio: auto; transform: none; --dx: 0%;
 .pagina--dorso { transform: none; }
 .ayuda-teclado { display: none; }
 }
+
+/* Mantener todas las esquinas ancladas a la base de cada hoja */
+.pagina > .esquina {
+  position: absolute !important;
+  bottom: 0 !important;
+  top: auto !important;
+}
+.flipbook[data-estado="portada"] .hoja:not(:first-child) .esquina {
+  display: none !important;
+}
+/* ==========================================================================
+   AJUSTES PUNTUALES · ESQUINAS SOBRE FOTOS Y MARGEN SUPERIOR EN CONTRATAPA
+   ========================================================================== */
+
+/* 1. Evitar que la esquina de retroceso suba encima de las fotos en págs. 08, 10 y 12 */
+.pagina--foto > .esquina,
+.pagina--portada > .esquina {
+  position: absolute !important;
+  bottom: 0 !important;
+  top: auto !important;
+  z-index: 1000 !important;
+}
+
+/* 2. Bajar el logo superior (TA) en la Contratapa para darle aire */
+.pagina--contratapa {
+  padding-top: 6.2cqw !important;
+  justify-content: space-between !important;
+}
+.pagina--contratapa .contratapa-bloque {
+  margin-top: 1cqw;
+}
