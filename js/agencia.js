@@ -1,5 +1,5 @@
 // =============================================
-// NÓMADE · js/agencia.js (Parte 1 de 2) — Configuración general y contenidos
+// NÓMADE · js/agencia.js (Parte 1 de 2) — Configuración Editorial y Ofertas
 // =============================================
 
 window.NOMADE_CONFIG = {
@@ -27,13 +27,13 @@ window.NOMADE_CONFIG = {
     telefono: '',
     whatsapp: '+54 9 291 432-7563',
     email: 'noeliapaolagraciao@gmail.com',
-    web: 'https://github.io',
+    web: 'https://noeliapaolagarciao.github.io/revista-nomade/',
     direccion: 'Bahía Blanca, Buenos Aires',
     horario: '',
     redes: [
-      { nombre: 'Instagram', url: 'https://instagram.com' },
-      { nombre: 'LinkedIn', url: 'https://linkedin.com' },
-      { nombre: 'Substack', url: 'https://substack.com' }
+      { nombre: 'Instagram', url: 'https://instagram.com/soynoelia.garcia' },
+      { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/noeliapgarcia/' },
+      { nombre: 'Substack', url: 'https://substack.com/@noepgarcia' }
     ]
   },
 
@@ -48,11 +48,11 @@ window.NOMADE_CONFIG = {
     direccion: 'Tu ciudad · Tu dirección'
   },
 
-  // 4. Paleta de colores base
+  // 4. Paleta de colores base (coincide con tu Style Original)
   tema: {
-    '--color-primario': '#1B2349',
-    '--color-acento': '#6366F1',
-    '--color-secundario': '#9AE6D4'
+    '--color-primario': '#3D4D88',
+    '--color-acento': '#9770CA',
+    '--color-secundario': '#BCF7EC'
   },
 
   // 5. Operadores aliados (vacío muestra el aviso comercial B2B; sumar logos en img/operadores/)
@@ -166,8 +166,8 @@ window.NOMADE_CONFIG = {
       whatsapp: '+54 9 291 000-0000',
       email: 'consultas@horizonteviajes.com',
       direccion: 'Bahía Blanca, Buenos Aires',
-      colorPrimario: '#1B2349',
-      colorAcento: '#6366F1'
+      colorPrimario: '#3D4D88',
+      colorAcento: '#9770CA'
     },
     'viajes-bahia': {
       nombre: 'Viajes Bahía',
