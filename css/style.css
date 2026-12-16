@@ -585,3 +585,40 @@ background: rgb(255 255 255 / 0.08); text-align: left;
   backface-visibility: hidden !important;
 }
    
+/* ==========================================================================
+   FIX FINAL QA · SIN SOMBREADO CENTRAL, COLORES EXACTOS EN SAMSUNG Y PÁGINAS PARES
+   ========================================================================== */
+
+/* 1. Evitar que el navegador interno de Samsung / WhatsApp invierta los colores */
+:root, html, body {
+  color-scheme: light only !important;
+}
+
+/* 2. Quitar el sombreado oscuro apilado entre las páginas en computadora */
+.pagina {
+  box-shadow: none !important;
+}
+
+/* 3. Dar aire arriba del folio 24 en la última fila del checklist */
+.checklist {
+  gap: 0.78cqw !important;
+}
+.checklist label {
+  padding: 0.95cqw 1.4cqw !important;
+}
+
+/* 4. Celular (< 768px): forzar visibilidad total de páginas pares (2, 4, 6...) */
+@media (max-width: 768px) {
+  .hoja {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+  .pagina,
+  .pagina--dorso {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+  }
+}
