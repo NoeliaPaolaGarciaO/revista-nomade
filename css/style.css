@@ -437,3 +437,27 @@ aspect-ratio: auto; transform: none; --dx: 0%;
   display: none !important;
 }
 
+/* ==========================================================================
+   AJUSTE FINO QA · VELOCIDAD DE GIRO ÁGIL Y CONTRASTE DE FOLIOS
+   ========================================================================== */
+
+/* 1. Giro de página más ágil y fluido (0.55s) */
+.flipbook {
+  --duracion-giro: 0.55s !important;
+}
+
+/* 2. Legibilidad del número de página (folio) sobre fotografías */
+.pagina--foto::after,
+.pagina--oscura::after,
+.pagina--primaria::after {
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  opacity: 0.92 !important;
+}
+
+/* 3. Evitar parpadeo 3D en bordes de hoja durante la rotación en Chrome */
+.hoja,
+.pagina {
+  will-change: transform;
+  -webkit-backface-visibility: hidden !important;
+  backface-visibility: hidden !important;
+}
