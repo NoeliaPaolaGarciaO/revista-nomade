@@ -429,3 +429,13 @@ aspect-ratio: auto; transform: none; --dx: 0%;
 .credito {
   margin-top: 0.6cqw !important;
 }
+
+/* Eliminar por completo las esquinas de hojas inactivas en Tapa, Interior y Contratapa */
+.flipbook[data-estado="portada"] .hoja:not(:first-of-type) .esquina,
+.flipbook[data-estado="contratapa"] .hoja:not(:last-of-type) .esquina,
+.hoja:not(.volteada) .pagina--dorso .esquina,
+.hoja.volteada .pagina--frente .esquina,
+.hoja:not(.volteada) ~ .hoja:not(.volteada) .esquina,
+.hoja.volteada:has(+ .hoja.volteada) .esquina {
+  display: none !important;
+}
