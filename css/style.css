@@ -329,26 +329,149 @@ background: rgb(255 255 255 / 0.08); text-align: left;
 .pie { position: fixed; inset: auto 0 12px 0; z-index: 2000; text-align: center; pointer-events: none; }
 .ayuda-teclado { font-size: 11px; letter-spacing: 0.12em; color: rgb(255 255 255 / 0.4); }
 @media (prefers-reduced-motion: reduce) { .flipbook { --duracion-giro: 0.01s; } .esquina::after { transition: none; } }
-/* ── Vista Flipbook A4 de Página Única en Celulares (< 768px) ── */
+
+/* ==========================================================================
+   VISTA FLIPBOOK EN CELULARES (< 768px) — PÁGINAS PARES VISIBLES Y TAPA LIMPIA
+   ========================================================================== */
 @media (max-width: 768px) {
-body { padding-top: 3.2rem; }
-:is(.nav, .barra) { padding: 0.55rem 0.85rem; }
-.nav-marca-icono { width: 32px; height: 32px; }
-.nav-marca-texto { font-size: 1.55rem; }
-:is(.nav-ind, .nav-btn, .pildora) { padding: 6px 12px; font-size: 0.58rem; min-width: auto; }
-.escenario { height: calc(100dvh - 3.2rem); padding: 0.5rem 0.65rem 0.8rem; }
-.flipbook, .flipbook[data-estado="portada"], .flipbook[data-estado="contratapa"] {
-position: relative; top: auto; left: auto;
-width: 94vw; max-width: 440px; height: 100%; max-height: 780px;
-aspect-ratio: auto; transform: none; --dx: 0%;
+  body {
+    padding-top: 3.2rem;
+  }
+
+  :is(.nav, .barra) {
+    padding: 0.55rem 0.85rem;
+  }
+  .nav-marca-icono {
+    width: 32px;
+    height: 32px;
+  }
+  .nav-marca-texto {
+    font-size: 1.55rem;
+  }
+  :is(.nav-ind, .nav-btn, .pildora) {
+    padding: 6px 12px;
+    font-size: 0.58rem;
+    min-width: auto;
+  }
+
+  .escenario {
+    height: calc(100dvh - 3.2rem);
+    padding: 0.5rem 0.65rem 0.8rem;
+  }
+
+  .flipbook,
+  .flipbook[data-estado="portada"],
+  .flipbook[data-estado="contratapa"] {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 94vw !important;
+    max-width: 440px !important;
+    height: 100% !important;
+    max-height: 780px !important;
+    aspect-ratio: auto !important;
+    transform: none !important;
+    perspective: none !important;
+    --dx: 0%;
+  }
+
+  /* Desactivar 3D en móvil para que las páginas pares (2, 4, 6...) se vean 100% nítidas */
+  .hoja {
+    left: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    transform-style: flat !important;
+    transition: none !important;
+  }
+
+  .hoja:not([style*="z-index: 10"]) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .pagina,
+  .pagina--dorso {
+    --t-etiqueta: 10px;
+    --t-cuerpo: 14px;
+    --t-titulo: 28px;
+    --t-folio: 10px;
+    padding: 1.6rem 1.25rem 2rem !important;
+    border-radius: 16px !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    overflow-y: auto;
+  }
+
+  /* Ocultar folio 01 repetido en móvil (ya está el indicador arriba) */
+  .pagina::after,
+  .lomo {
+    display: none !important;
+  }
+
+  /* Portada móvil limpia y sin textos encimados */
+  .pagina--portada {
+    padding: 1.5rem 1.2rem 1.3rem !important;
+    justify-content: space-between !important;
+  }
+  .portada-cabecera {
+    gap: 6px !important;
+  }
+  .portada-cabecera .etiqueta {
+    font-size: 9px !important;
+    padding: 4px 9px !important;
+  }
+  .portada-marca {
+    font-size: 42px !important;
+    margin: 0.4rem 0 auto !important;
+  }
+  .portada-marca-logo {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .portada-titulares {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .portada-titulares li {
+    grid-template-columns: 112px 1fr !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  .portada-titulares .etiqueta {
+    font-size: 8.5px !important;
+    padding: 4px 6px !important;
+    letter-spacing: 0.08em !important;
+  }
+  .portada-titulares span:not(.etiqueta) {
+    font-size: 14.5px !important;
+    line-height: 1.15 !important;
+  }
+  .portada-firma {
+    padding-top: 10px !important;
+    gap: 8px !important;
+  }
+  .portada-insignia {
+    --tam-insignia: 38px !important;
+  }
+  .portada-firma small {
+    font-size: 8px !important;
+  }
+  .portada-firma strong {
+    font-size: 12.5px !important;
+  }
+
+  /* Anchos completos en el resto de las páginas móviles */
+  :is(.texto, .datos, .indice, .checklist, .tarjetas, .platos, .contacto, .aviso, .venta, .operadores-grilla, .frases, .contratapa-editorial) {
+    max-width: 100% !important;
+  }
+
+  .ayuda-teclado {
+    display: none;
+  }
 }
-.hoja { left: 0; width: 100%; }
-.hoja:not([style*="z-index: 10"]) { visibility: hidden !important; pointer-events: none !important; }
-.pagina { --t-etiqueta: 10.5px; --t-cuerpo: 14px; --t-titulo: 28px; --t-folio: 10.5px; padding: 1.8rem 1.35rem 2.6rem; overflow-y: auto; }
-:is(.texto, .datos, .indice, .checklist, .tarjetas, .platos, .contacto, .aviso, .venta, .operadores-grilla) { max-width: 100%; }
-.pagina--dorso { transform: none; }
-.ayuda-teclado { display: none; }
-}
+
+
 
 /* ==========================================================================
    AJUSTES FINALES · TAPA AIREADA, CONTRATAPA COMPLETA Y SIN ESQUINAS SUELTAS
