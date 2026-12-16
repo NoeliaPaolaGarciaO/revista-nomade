@@ -584,26 +584,4 @@ background: rgb(255 255 255 / 0.08); text-align: left;
   -webkit-backface-visibility: hidden !important;
   backface-visibility: hidden !important;
 }
-
-/* ==========================================================================
-   FIX QA GIRO 3D EN ESCRITORIO · EVITAR APLANAMIENTO DE HOJAS EN CHROME
-   ========================================================================== */
-
-@media (min-width: 769px) {
-  /* 1. Quitar filter del padre para que Chrome respete preserve-3d al girar */
-  .flipbook {
-    filter: none !important;
-    transform-style: preserve-3d;
-  }
-
-  /* 2. Aplicar la sombra directamente en cada hoja sin romper el 3D */
-  .pagina {
-    box-shadow: 0 22px 45px rgb(0 0 0 / 0.42);
-  }
-
-  /* 3. Giro suave y continuo sin cortes a mitad de recorrido */
-  .hoja {
-    transform-style: preserve-3d !important;
-    transition: transform 0.55s cubic-bezier(0.35, 0.05, 0.25, 1) !important;
-  }
-}
+   
