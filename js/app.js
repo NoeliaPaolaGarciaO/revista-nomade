@@ -404,16 +404,18 @@ const iniciales = (n) =>
     if (!progEl || !checks.length) return;
     const marcados = checks.filter((c) => c.checked).length;
     progEl.textContent = marcados + ' de ' + checks.length + ' listos';
-comprobaciones.forEach((chk, i) => { 
-const key =chk.id|| ('item_' + i); 
-if (saved[key]) chk.checked = true; 
+  };
+
+  checks.forEach((chk, i) => {
+    const key = chk.id || ('item_' + i);
+    if (guardados[clave]) chk.checked = true; 
 chk.addEventListener('change', () => { 
-saved[key] = chk.checked; 
-localStorage.setItem(CLAVE_CHECK, JSON.stringify(saved)); 
-updateProgress(); 
+guardados[key] = chk.checked; 
+localStorage.setItem(CLAVE_CHECK, JSON.stringify(guardados)); 
+updateProgreso(); 
 }); 
 }); 
-updateProgress();
+actualizarProgreso();
 const btnCompartir = $('#btn-compartir') || $('[data-compartir]'); 
 if (btnCompartir) { 
 btnCompartir.addEventListener('click', async () => { 
@@ -428,11 +430,11 @@ try { await navigator.share(datos); } catch {}
 try { 
 await navigator.clipboard.writeText(location.href); 
 const orig = btnCompartir.textContent; 
-btnCompartir.textContent = '¡Link copiado!'; 
-setTimeout(() => { btnCompartir.textContent = orig; }, 2000); 
-} catch {} 
-} 
-}); }
+btnCompartir.textContent = '¡Link copiado!'; setTimeout(() => { btnCompartir.textContent = orig; }, 2000); } catch {} } }); }
+
+
+
+
 let eventoInstall = null; 
 const btnInstalar = $('#btn-instalar') || $('[data-instalar]'); 
 window.addEventListener('beforeinstallprompt', (e) => { 
