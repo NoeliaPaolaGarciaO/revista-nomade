@@ -708,3 +708,8 @@ body {
   align-items: center;
   gap: 0.45cqw;
 }
+/* 1. Fondo liso, luminoso y sin sombreados ni manchas radiales */
+html, body {
+  background-color: #2c3868 !important;
+  background-image: none !important;
+}
