@@ -1,5 +1,5 @@
 // =============================================
-// NÓMADE · js/app.js — Motor editorial, flipbook 3D y navegación móvil
+// NÓMADE · js/app.js (Parte 1 de 2) — Marca, Contenidos y Enlaces WhatsApp
 // =============================================
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -138,6 +138,9 @@ const iniciales = (n) =>
     li.append(min, cuerpo);
     return li;
   };
+// =============================================
+// NÓMADE · js/app.js (Parte 2 de 2) — Ofertas, Flipbook (2 esquinas únicas) y PWA
+// =============================================
 
   const quitar = (n) => $$(`[data-requiere="${n}"]`).forEach((el) => el.remove());
 
@@ -176,7 +179,7 @@ const iniciales = (n) =>
       }));
     } else {
       ofertasOp.forEach((o) =>
-        listaOfertasOp.append(tarjeta({ ...o, consulta: o.fecha ? `${o.titulo} (${o.fecha})` : o.titulo }))
+        listaOfertasOp.append(tarjeta({ ...o, consulta: o.fecha ? o.titulo + ' (' + o.fecha + ')' : o.titulo }))
       );
     }
   }
@@ -186,7 +189,7 @@ const iniciales = (n) =>
   if (!salidas.length) quitar('salidas');
   else if (listaSalidas) {
     salidas.forEach((s) =>
-      listaSalidas.append(tarjeta({ ...s, consulta: s.fecha ? `${s.titulo} (${s.fecha})` : s.titulo }))
+      listaSalidas.append(tarjeta({ ...s, consulta: s.fecha ? s.titulo + ' (' + s.fecha + ')' : s.titulo }))
     );
   }
 
@@ -200,7 +203,7 @@ const iniciales = (n) =>
     cfg.venta.planes.forEach((plan) => {
       const li = h('li', 'plan');
       const btn = Object.assign(h('a', 'boton', 'Consultar'), { href: '#' });
-      btn.dataset.consultar = `${revista.nombre ?? 'Revista'} · ${plan.nombre}`;
+      btn.dataset.consultar = (revista.nombre ?? 'Revista') + ' · ' + plan.nombre;
       li.append(h('strong', '', plan.nombre), h('span', '', plan.texto), plan.precio ? h('b', '', plan.precio) : '', btn);
       ul.append(li);
     });
@@ -211,11 +214,11 @@ const iniciales = (n) =>
   const redUrl = (agencia.redes ?? []).find((r) => esUrl(r.url))?.url ?? '';
   $$('[data-consultar]').forEach((b) => {
     const asunto = b.dataset.consultar || 'una propuesta de la revista';
-    const msg = encodeURIComponent(`Hola! Te consulto desde la revista digital por: ${asunto}`);
+    const msg = encodeURIComponent('Hola! Te consulto desde la revista digital por: ' + asunto);
     const waDestino = b.closest('#venta') ? agencia.whatsapp : (minorista.whatsapp || agencia.whatsapp || '');
     const dig = String(waDestino).replace(/\D/g, '');
     const href = dig
-      ? `https://wa.me{dig}?text=${msg}`
+      ? 'https://wa.me' + dig + '?text=' + msg
       : agencia.email
         ? 'mailto:' + agencia.email + '?subject=' + encodeURIComponent(asunto) + '&body=' + msg
         : esUrl(agencia.web) ? agencia.web : redUrl;
@@ -225,12 +228,12 @@ const iniciales = (n) =>
     }
     b.href = href;
     b.target = '_blank';
-b.rel = 'noopener noreferrer';
-b.addEventListener('click', (e) => e.stopPropagation());
-});
+    b.rel = 'noopener noreferrer';
+    b.addEventListener('click', (e) => e.stopPropagation());
+  });
 })();
 
-/* ───────── 2. MOTOR DEL FLIPBOOK 3D Y MÓVIL ───────── */
+/* ───────── 2. MOTOR DEL FLIPBOOK 3D Y MÓVIL (Con 2 esquinas únicas) ───────── */
 (() => {
   const libro = $('#flipbook') || $('.flipbook');
   if (!libro) return;
@@ -261,23 +264,23 @@ b.addEventListener('click', (e) => e.stopPropagation());
   let actual = 0;
   const esMovil = () => window.innerWidth <= 768;
 
-  paginas.forEach((p, idx) => {
-    const esDorso = idx % 2 === 1;
-    const esq = h('button', 'esquina ' + (esDorso ? 'esquina--ant' : 'esquina--sig'));
-    esq.type = 'button';
-    esq.setAttribute('aria-label', esDorso ? 'Página anterior' : 'Página siguiente');
-    if (idx === 0 && esDorso) esq.disabled = true;
-    if (idx === totalPaginas - 1 && !esDorso) esq.disabled = true;
-    esq.addEventListener('click', (e) => {
-      e.stopPropagation();
-      esDorso ? retroceder() : avanzar();
-    });
-    p.append(esq);
-  });
+  const esqAnt = h('button', 'esquina esquina--ant');
+  esqAnt.type = 'button';
+  esqAnt.setAttribute('aria-label', 'Página anterior');
+  esqAnt.addEventListener('click', (e) => { e.stopPropagation(); retroceder(); });
+
+  const esqSig = h('button', 'esquina esquina--sig');
+  esqSig.type = 'button';
+  esqSig.setAttribute('aria-label', 'Página siguiente');
+  esqSig.addEventListener('click', (e) => { e.stopPropagation(); avanzar(); });
+
+  libro.append(esqAnt, esqSig);
 
   function render() {
     libro.classList.add('listo');
     libro.dataset.estado = actual === 0 ? 'portada' : actual >= totalPaginas - 1 ? 'contratapa' : 'abierto';
+    esqAnt.disabled = actual === 0;
+    esqSig.disabled = actual >= totalPaginas - 1;
 
     if (esMovil()) {
       hojas.forEach((hoja, iHoja) => {
@@ -401,57 +404,51 @@ b.addEventListener('click', (e) => e.stopPropagation());
     if (!progEl || !checks.length) return;
     const marcados = checks.filter((c) => c.checked).length;
     progEl.textContent = marcados + ' de ' + checks.length + ' listos';
-  };
-
-  checks.forEach((chk, i) => {
-    const key = chk.id || ('item_' + i);
-    if (guardados[key]) chk.checked = true;
-    chk.addEventListener('change', () => {
-      guardados[key] = chk.checked;
-      localStorage.setItem(CLAVE_CHECK, JSON.stringify(guardados));
-      actualizarProgreso();
-    });
-  });
-  actualizarProgreso();
-
-  const btnCompartir = $('#btn-compartir') || $('[data-compartir]');
-  if (btnCompartir) {
-    btnCompartir.addEventListener('click', async () => {
-      const datos = {
-        title: document.title,
-        text: 'Mirá esta revista digital de turismo interactiva:',
-        url: location.href
-      };
-      if (navigator.share) {
-        try { await navigator.share(datos); } catch {}
-      } else {
-        try {
-          await navigator.clipboard.writeText(location.href);
-          const orig = btnCompartir.textContent;
-          btnCompartir.textContent = '¡Link copiado!';
-          setTimeout(() => { btnCompartir.textContent = orig; }, 2000);
-        } catch {}
-      }
-    });
-  }
-
-  let eventoInstall = null;
-  const btnInstalar = $('#btn-instalar') || $('[data-instalar]');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    eventoInstall = e;
-    if (btnInstalar) btnInstalar.hidden = false;
-  });
-  if (btnInstalar) {
-    btnInstalar.addEventListener('click', async () => {
-      if (!eventoInstall) return;
-      eventoInstall.prompt();
-      await eventoInstall.userChoice;
-      eventoInstall = null;
-    });
-  }
-
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+comprobaciones.forEach((chk, i) => { 
+const key =chk.id|| ('item_' + i); 
+if (saved[key]) chk.checked = true; 
+chk.addEventListener('change', () => { 
+saved[key] = chk.checked; 
+localStorage.setItem(CLAVE_CHECK, JSON.stringify(saved)); 
+updateProgress(); 
+}); 
+}); 
+updateProgress();
+const btnCompartir = $('#btn-compartir') || $('[data-compartir]'); 
+if (btnCompartir) { 
+btnCompartir.addEventListener('click', async () => { 
+const datos = { 
+title: document.title, 
+text: 'Mira esta revista digital de turismo interactiva:', 
+url: location.href 
+}; 
+if (navigator.share) { 
+try { await navigator.share(datos); } catch {} 
+} else { 
+try { 
+await navigator.clipboard.writeText(location.href); 
+const orig = btnCompartir.textContent; 
+btnCompartir.textContent = '¡Link copiado!'; 
+setTimeout(() => { btnCompartir.textContent = orig; }, 2000); 
+} catch {} 
+} 
+}); }
+let eventoInstall = null; 
+const btnInstalar = $('#btn-instalar') || $('[data-instalar]'); 
+window.addEventListener('beforeinstallprompt', (e) => { 
+e.preventDefault(); 
+eventoInstall = e; 
+if (btnInstalar) btnInstalar.hidden = false; 
+}); 
+if (btnInstalar) { 
+btnInstalar.addEventListener('click', async () => { 
+if (!eventoInstall) return; 
+eventoInstall.prompt(); 
+await eventoInstall.userChoice; 
+eventoInstall = null; 
+}); 
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { 
+navigator.serviceWorker.register('sw.js').catch(() => {}); 
+} 
 })();
