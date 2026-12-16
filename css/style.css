@@ -354,12 +354,13 @@ aspect-ratio: auto; transform: none; --dx: 0%;
    AJUSTES FINALES · TAPA AIREADA, CONTRATAPA COMPLETA Y SIN ESQUINAS SUELTAS
    ========================================================================== */
 
-/* 1. Ocultar cualquier esquina de páginas volteadas o no visibles */
+/* 1. Ocultar por completo las esquinas de caras ocultas para que nunca floten a los costados */
+.hoja:not(.volteada) .pagina--dorso,
 .hoja:not(.volteada) .pagina--dorso .esquina,
-.hoja.volteada .pagina--frente .esquina,
-.flipbook[data-estado="portada"] .hoja:not(:first-of-type) .esquina,
-.flipbook[data-estado="contratapa"] .hoja:not(:last-of-type) .esquina {
-  display: none !important;
+.hoja.volteada .pagina--frente,
+.hoja.volteada .pagina--frente .esquina {
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .pagina > .esquina {
@@ -367,6 +368,12 @@ aspect-ratio: auto; transform: none; --dx: 0%;
   bottom: 0 !important;
   top: auto !important;
   z-index: 1000 !important;
+}
+
+/* 1b. Ajustar índice (Pág. 03) para que Contacto entre completo con margen abajo */
+.indice a {
+  padding: 0.68cqw 0 !important;
+  font-size: calc(var(--t-cuerpo) * 1.28) !important;
 }
 
 /* 2. Tapa: bajar los titulares para lucir la foto de Estambul sin cortar el pie */
