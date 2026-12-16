@@ -607,14 +607,28 @@ background: rgb(255 255 255 / 0.08); text-align: left;
   padding: 0.95cqw 1.4cqw !important;
 }
 
-/* 4. Celular (< 768px): forzar visibilidad total de páginas pares (2, 4, 6...) */
+/* ==========================================================================
+   FIX DEFINITIVO MÓVIL · PÁGINAS PARES (2, 4, 6...) 100% VISIBLES EN CELULAR
+   ========================================================================== */
+
+:root, html, body {
+  color-scheme: light only !important;
+  forced-color-adjust: none !important;
+}
+
 @media (max-width: 768px) {
-  .hoja {
+  .flipbook .hoja,
+  .flipbook .hoja:not(.volteada),
+  .flipbook .hoja.volteada {
     transform: none !important;
     transform-style: flat !important;
   }
-  .pagina,
-  .pagina--dorso {
+
+  .flipbook .hoja .pagina,
+  .flipbook .hoja .pagina--frente,
+  .flipbook .hoja .pagina--dorso,
+  .flipbook .hoja:not(.volteada) .pagina--dorso,
+  .flipbook .hoja.volteada .pagina--frente {
     visibility: visible !important;
     opacity: 1 !important;
     transform: none !important;
@@ -622,3 +636,4 @@ background: rgb(255 255 255 / 0.08); text-align: left;
     -webkit-backface-visibility: visible !important;
   }
 }
+
