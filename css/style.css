@@ -884,3 +884,42 @@ html, body {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   LOMO CENTRAL LIMPIO · LÍNEA DE ENCUADERNACIÓN SIN SOMBRA ENTRE PÁGINAS
+   ========================================================================== */
+
+@media (min-width: 769px) {
+  /* 1. Quitar cualquier sombra oscura difusa en los bordes internos */
+  .lomo {
+    width: 3cqw !important;
+    opacity: 1 !important;
+  }
+
+  .pagina--frente .lomo {
+    left: 0 !important;
+    border-left: 1.5px solid rgb(27 33 64 / 0.22);
+    background: linear-gradient(to right, rgb(255 255 255 / 0.35), transparent) !important;
+  }
+
+  .pagina--dorso .lomo {
+    right: 0 !important;
+    border-right: 1.5px solid rgb(27 33 64 / 0.22);
+    background: linear-gradient(to left, rgb(255 255 255 / 0.35), transparent) !important;
+  }
+
+  /* 2. Pliegue central fino y nítido (sin sombra oscura) */
+  .flipbook[data-estado="abierto"]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgb(27 33 64 / 0.25);
+    box-shadow: -1px 0 0 rgb(255 255 255 / 0.45), 1px 0 0 rgb(255 255 255 / 0.45);
+    z-index: 900;
+    pointer-events: none;
+  }
+}
