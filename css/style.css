@@ -923,3 +923,13 @@ html, body {
     pointer-events: none;
   }
 }
+
+/* Suavizar el brillo blanco del lomo sobre páginas oscuras (Pág. 02 y Contratapa) */
+@media (min-width: 769px) {
+  .pagina--frente .lomo {
+    background: linear-gradient(to right, rgb(255 255 255 / 0.08), transparent) !important;
+  }
+  .pagina--dorso .lomo {
+    background: linear-gradient(to left, rgb(255 255 255 / 0.08), transparent) !important;
+  }
+}
