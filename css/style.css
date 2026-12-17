@@ -797,3 +797,37 @@ html, body {
     padding: 10px 12px !important;
   }
 }
+
+/* ==========================================================================
+   AJUSTE FINO · CENTRADO EN CELULAR Y FRASE EN UNA SOLA LÍNEA EN CONTRATAPA
+   ========================================================================== */
+
+/* 1. Que "Así verán tus pasajeros tu revista personalizada cada mes." entre en 1 sola línea */
+.contratapa-bloque .texto {
+  max-width: 100% !important;
+  font-size: calc(var(--t-cuerpo) * 0.92) !important;
+  white-space: nowrap;
+}
+
+/* 2. Centrar simétricamente la revista en pantalla en celular (< 768px) */
+@media (max-width: 768px) {
+  .escenario {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.6rem !important;
+  }
+
+  .flipbook,
+  .flipbook[data-estado="portada"],
+  .flipbook[data-estado="contratapa"] {
+    width: 92vw !important;
+    margin: 0 auto !important;
+  }
+
+  .contratapa-bloque .texto {
+    white-space: normal !important;
+    font-size: 13px !important;
+    max-width: 340px !important;
+  }
+}
