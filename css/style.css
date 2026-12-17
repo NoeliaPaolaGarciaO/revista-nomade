@@ -831,3 +831,27 @@ html, body {
     max-width: 340px !important;
   }
 }
+
+/* ==========================================================================
+   FIX GIRO CONTINUO EN COMPUTADORA · NUNCA MOSTRAR EL FONDO BODY AL GIRAR
+   ========================================================================== */
+
+@media (min-width: 769px) {
+  /* 1. Mantener siempre visibles las hojas de abajo mientras gira la hoja superior */
+  .hoja,
+  .hoja:not(.volteada) ~ .hoja:not(.volteada),
+  .hoja.volteada:has(+ .hoja.volteada) {
+    visibility: visible !important;
+  }
+
+  /* 2. Respaldo sólido de papel detrás del libro abierto para que nunca se vea el body */
+  .flipbook[data-estado="abierto"]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: var(--color-papel);
+    z-index: 0;
+    pointer-events: none;
+  }
+}
