@@ -717,3 +717,83 @@ html, body {
 .contacto li > :not(.contacto-etiqueta) {
   font-size: calc(var(--t-cuerpo) * 0.84) !important;
 }
+
+
+/* ==========================================================================
+   PULIDO FINAL · LIBRO 3D REALISTA, PORTADA MÓVIL Y RECUADROS DE CONTRATAPA
+   ========================================================================== */
+
+/* 1. Volumen 3D del libro, lomo central y canto de páginas */
+@media (min-width: 769px) {
+  .flipbook {
+    filter: drop-shadow(0 26px 38px rgb(8 12 30 / 0.58)) !important;
+  }
+  .pagina--frente {
+    border-radius: 2px 14px 14px 2px;
+    border-right: 3px solid rgb(255 255 255 / 0.22);
+  }
+  .pagina--dorso {
+    border-radius: 14px 2px 2px 14px;
+    border-left: 3px solid rgb(255 255 255 / 0.22);
+  }
+  .lomo {
+    width: 6.5cqw !important;
+    opacity: 0.32 !important;
+  }
+}
+
+/* 2. Recuadros de Contratapa equilibrados (Email en una sola línea) */
+.contacto {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0.85cqw !important;
+}
+.contacto li {
+  padding: 0.9cqw 1.2cqw !important;
+  border: 1px solid rgb(255 255 255 / 0.2) !important;
+  background: rgb(255 255 255 / 0.1) !important;
+}
+.contacto li:nth-child(2) {
+  grid-column: 1 / -1;
+}
+.contacto li > :not(.contacto-etiqueta) {
+  font-size: calc(var(--t-cuerpo) * 0.94) !important;
+}
+
+/* 3. Ajustes en Celular (< 768px): Portada sin recortes y logos grandes en Contratapa */
+@media (max-width: 768px) {
+  .portada-titulares {
+    padding: 12px !important;
+    gap: 9px !important;
+  }
+  .portada-titulares li {
+    grid-template-columns: 126px 1fr !important;
+    gap: 10px !important;
+  }
+  .portada-titulares .etiqueta {
+    font-size: 8.5px !important;
+    padding: 5px 8px !important;
+    width: 100% !important;
+  }
+
+  /* Logos TA y NG bien visibles en Contratapa móvil */
+  .contratapa-insignia {
+    --tam-insignia: 64px !important;
+    margin-bottom: 6px !important;
+  }
+  .contratapa-insignia--chica {
+    --tam-insignia: 46px !important;
+  }
+  .pagina--contratapa {
+    padding: 1.5rem 1.2rem !important;
+    gap: 10px !important;
+  }
+  .contacto {
+    gap: 8px !important;
+  }
+  .contacto li {
+    padding: 9px 12px !important;
+  }
+  .contratapa-editorial {
+    padding: 10px 12px !important;
+  }
+}
