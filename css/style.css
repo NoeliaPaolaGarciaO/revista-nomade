@@ -855,3 +855,32 @@ html, body {
     pointer-events: none;
   }
 }
+
+/* ==========================================================================
+   AJUSTE FINO MÓVIL · TÍTULO PORTADA MÁS GRANDE Y FRASE EN 1 SOLA LÍNEA
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* 1. Agrandar el título "nómade" y su logo en la portada móvil */
+  .portada-marca {
+    font-size: 56px !important;
+    gap: 12px !important;
+    margin-top: 0.6rem !important;
+  }
+  .portada-marca-logo {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* 2. Que "Así verán tus pasajeros tu revista personalizada cada mes." entre en 1 línea */
+  .contratapa-bloque .texto {
+    font-size: clamp(10.5px, 3.05vw, 13px) !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3. Ocultar el cuadradito de esquina inferior en móvil (se navega deslizando) */
+  .esquina {
+    display: none !important;
+  }
+}
